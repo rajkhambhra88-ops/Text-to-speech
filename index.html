@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>✨ वाक्‌स्पीच · टेक्स्ट टू स्पीच (हिंदी, English, ਪੰਜਾਬੀ, ગુજરાતી)</title>
+  <title>✨ वाक्‌स्पीच · टेक्स्ट टू स्पीच</title>
   <style>
     * {
       margin: 0;
@@ -30,7 +30,6 @@
       padding: 32px 36px;
       box-shadow: 0 30px 60px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.06) inset;
       border: 1px solid rgba(255, 255, 255, 0.1);
-      transition: all 0.2s;
     }
 
     h1 {
@@ -41,7 +40,6 @@
       -webkit-text-fill-color: transparent;
       background-clip: text;
       margin-bottom: 8px;
-      letter-spacing: -0.5px;
       display: flex;
       align-items: center;
       gap: 12px;
@@ -55,7 +53,6 @@
       color: #9aa7c9;
       font-size: 1rem;
       margin-bottom: 28px;
-      font-weight: 400;
       border-left: 4px solid #4a6cf7;
       padding-left: 16px;
       background: linear-gradient(90deg, rgba(74, 108, 247, 0.1), transparent);
@@ -74,10 +71,6 @@
       gap: 18px;
     }
 
-    .textarea-wrapper {
-      position: relative;
-    }
-
     textarea {
       width: 100%;
       height: 280px;
@@ -92,18 +85,15 @@
       outline: none;
       transition: 0.25s;
       box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4);
-      font-weight: 400;
     }
 
     textarea:focus {
       border-color: #4a6cf7;
-      box-shadow: 0 0 0 4px rgba(74, 108, 247, 0.2), 0 8px 18px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 0 0 4px rgba(74, 108, 247, 0.2);
     }
 
     textarea::placeholder {
       color: #5b6788;
-      font-weight: 300;
-      letter-spacing: 0.2px;
     }
 
     .toolbar {
@@ -127,8 +117,6 @@
       cursor: pointer;
       transition: 0.2s;
       border: 1px solid #333e5c;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-      letter-spacing: 0.2px;
     }
 
     .btn:hover {
@@ -136,24 +124,6 @@
       border-color: #4a6cf7;
       color: white;
       transform: translateY(-2px);
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.5);
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, #3b5bdb, #4a6cf7);
-      border: none;
-      color: white;
-      box-shadow: 0 8px 18px rgba(74, 108, 247, 0.4);
-    }
-
-    .btn-primary:hover {
-      background: linear-gradient(135deg, #4a6cf7, #6a8aff);
-      transform: translateY(-2px);
-      box-shadow: 0 12px 24px rgba(74, 108, 247, 0.6);
-    }
-
-    .btn-icon {
-      font-size: 1.2rem;
     }
 
     .control-panel {
@@ -184,81 +154,25 @@
       gap: 8px;
     }
 
-    .control-group label i {
-      font-size: 1.2rem;
-      color: #4a6cf7;
-    }
-
-    select, .range-wrapper {
+    select {
       background: #1a1f30;
       border: 1.5px solid #2b344d;
       border-radius: 18px;
       padding: 12px 18px;
       color: #f0f4ff;
       font-size: 0.95rem;
-      font-weight: 400;
       outline: none;
-      transition: 0.2s;
       cursor: pointer;
       width: 100%;
       appearance: none;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%239aa7c9' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
       background-repeat: no-repeat;
       background-position: right 16px center;
-      background-size: 18px;
-    }
-
-    select:focus {
-      border-color: #4a6cf7;
-      box-shadow: 0 0 0 3px rgba(74, 108, 247, 0.25);
-    }
-
-    .range-wrapper {
-      padding: 12px 18px;
-      display: flex;
-      align-items: center;
-      gap: 15px;
-      cursor: default;
-    }
-
-    input[type="range"] {
-      flex: 1;
-      -webkit-appearance: none;
-      background: transparent;
-      height: 6px;
-      border-radius: 10px;
-      background: #2b344d;
-      outline: none;
-      cursor: pointer;
-    }
-
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      background: #4a6cf7;
-      box-shadow: 0 0 10px #4a6cf7;
-      border: 2px solid white;
-      transition: 0.15s;
-    }
-
-    input[type="range"]::-webkit-slider-thumb:hover {
-      transform: scale(1.15);
-    }
-
-    .range-value {
-      min-width: 45px;
-      text-align: right;
-      font-weight: 500;
-      color: #b7c3e6;
-      font-size: 0.95rem;
     }
 
     .voice-gender-row {
       display: flex;
       gap: 16px;
-      flex-wrap: wrap;
     }
 
     .gender-chip {
@@ -285,11 +199,6 @@
       box-shadow: 0 0 18px rgba(74, 108, 247, 0.5);
     }
 
-    .gender-chip:hover {
-      background: #252d44;
-      border-color: #4a6cf7;
-    }
-
     .speak-section {
       display: flex;
       gap: 14px;
@@ -312,114 +221,47 @@
       cursor: pointer;
       transition: 0.2s;
       box-shadow: 0 10px 24px rgba(40, 167, 69, 0.3);
-      letter-spacing: 0.5px;
     }
 
     .speak-btn:hover {
       transform: translateY(-3px);
       box-shadow: 0 16px 32px rgba(40, 167, 69, 0.5);
-      background: linear-gradient(135deg, #34ce57, #2bbd8a);
-    }
-
-    .speak-btn:disabled {
-      opacity: 0.5;
-      transform: none;
-      box-shadow: none;
-      pointer-events: none;
-    }
-
-    .stop-btn {
-      flex: 1;
-      background: #2d2f3e;
-      border: 1px solid #4a4e6b;
-      color: #dfe3f0;
-      border-radius: 60px;
-      font-size: 1.1rem;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .stop-btn:hover {
-      background: #3e4158;
-      border-color: #ff5e7c;
-      color: #ffb3c1;
-    }
-
-    .record-section {
-      display: flex;
-      gap: 12px;
-      margin-top: 6px;
-    }
-
-    .record-btn, .download-btn {
-      flex: 1;
-      padding: 14px 16px;
-      border-radius: 60px;
-      font-size: 1rem;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      cursor: pointer;
-      transition: 0.2s;
-      border: 1.5px solid;
-      letter-spacing: 0.3px;
-    }
-
-    .record-btn {
-      background: #2a1f2e;
-      border-color: #8b3a62;
-      color: #f7a8c4;
-    }
-
-    .record-btn:hover {
-      background: #3d2a3f;
-      border-color: #d45d8a;
-      color: #ffcce0;
-      transform: translateY(-2px);
-    }
-
-    .record-btn.recording {
-      background: #6b1e3c;
-      border-color: #ff6b9d;
-      color: white;
-      animation: pulse 1.2s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 107, 157, 0.5); }
-      50% { box-shadow: 0 0 0 12px rgba(255, 107, 157, 0); }
     }
 
     .download-btn {
-      background: #1f2a2e;
-      border-color: #2c7a6b;
-      color: #8ee6d4;
+      flex: 1;
+      background: linear-gradient(135deg, #6f42c1, #8b5cf6);
+      border: none;
+      color: white;
+      padding: 18px 24px;
+      border-radius: 60px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 10px 24px rgba(111, 66, 193, 0.3);
     }
 
     .download-btn:hover {
-      background: #29403b;
-      border-color: #3dd6b5;
-      color: #c5ffef;
-      transform: translateY(-2px);
+      transform: translateY(-3px);
+      box-shadow: 0 16px 32px rgba(111, 66, 193, 0.5);
+      background: linear-gradient(135deg, #8b5cf6, #a78bfa);
     }
 
     .download-btn:disabled {
-      opacity: 0.35;
+      opacity: 0.5;
       pointer-events: none;
-      transform: none;
     }
 
-    .import-row {
-      display: flex;
-      gap: 12px;
-      margin-top: 6px;
+    .error-msg {
+      color: #ff7b9c;
+      font-size: 0.85rem;
+      margin-top: 4px;
+      min-height: 20px;
     }
 
     .file-input-label {
@@ -434,70 +276,16 @@
       align-items: center;
       gap: 10px;
       flex: 1;
-      transition: 0.2s;
       justify-content: center;
     }
 
-    .file-input-label:hover {
-      background: #2b344d;
-      border-color: #4a6cf7;
-      color: white;
-    }
-
-    #fileInput {
-      display: none;
-    }
-
-    .note {
-      font-size: 0.75rem;
-      color: #6a7a9e;
-      margin-top: 8px;
-      text-align: right;
-    }
-
-    .error-msg {
-      color: #ff7b9c;
-      font-size: 0.85rem;
-      margin-top: 4px;
-      min-height: 20px;
-    }
-
-    .status-badge {
-      font-size: 0.8rem;
-      color: #8ee6d4;
-      background: rgba(46, 213, 115, 0.12);
-      border: 1px solid rgba(46, 213, 115, 0.3);
-      padding: 6px 14px;
-      border-radius: 40px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: 4px;
-    }
-
-    .voice-info {
-      font-size: 0.75rem;
-      color: #6a7a9e;
-      margin-top: 2px;
-      padding-left: 4px;
-      line-height: 1.5;
-    }
+    #fileInput { display: none; }
 
     @media (max-width: 820px) {
-      .app-container {
-        padding: 24px 20px;
-      }
-      .two-col {
-        grid-template-columns: 1fr;
-        gap: 24px;
-      }
-      h1 {
-        font-size: 1.9rem;
-      }
-      .speak-btn {
-        font-size: 1rem;
-        padding: 14px 20px;
-      }
+      .app-container { padding: 24px 20px; }
+      .two-col { grid-template-columns: 1fr; gap: 24px; }
+      h1 { font-size: 1.9rem; }
+      .speak-btn { font-size: 1rem; padding: 14px 20px; }
     }
   </style>
 </head>
@@ -507,672 +295,246 @@
       <span>🗣️</span> वाक्‌स्पीच
     </h1>
     <div class="subhead">
-      हिंदी · English · ਪੰਜਾਬੀ · ગુજરાતી — टेक्स्ट को आवाज़ में बदलें, रिकॉर्ड करें और डाउनलोड करें
+      हिंदी · English · ਪੰਜਾਬੀ · ગુજરાતી — टेक्स्ट को आवाज़ में बदलें और सीधे डाउनलोड करें
     </div>
 
     <div class="two-col">
       <!-- LEFT COLUMN: TEXT INPUT & IMPORT -->
       <div class="input-area">
-        <div class="textarea-wrapper">
-          <textarea id="textInput" placeholder="यहाँ टेक्स्ट लिखें, पेस्ट करें या इम्पोर्ट करें...&#10;✍️ उदाहरण: नमस्ते, आप कैसे हैं?&#10;Hello, how are you?&#10;ਸਤ ਸ੍ਰੀ ਅਕਾਲ, ਤੁਸੀਂ ਕਿਵੇਂ ਹੋ?&#10;નમસ્તે, તમે કેમ છો?"></textarea>
-        </div>
+        <textarea id="textInput" placeholder="यहाँ टेक्स्ट लिखें, पेस्ट करें या इम्पोर्ट करें...&#10;✍️ उदाहरण: नमस्ते, आप कैसे हैं?"></textarea>
 
         <div class="toolbar">
-          <button class="btn" id="pasteBtn" title="क्लिपबोर्ड से पेस्ट करें">
-            <span class="btn-icon">📋</span> पेस्ट करें
+          <button class="btn" id="pasteBtn">
+            <span>📋</span> पेस्ट करें
           </button>
-          <button class="btn" id="clearBtn" title="टेक्स्ट साफ़ करें">
-            <span class="btn-icon">🗑️</span> साफ़ करें
+          <button class="btn" id="clearBtn">
+            <span>🗑️</span> साफ़ करें
           </button>
-          <label for="fileInput" class="file-input-label" id="fileLabel">
-            <span>📂</span> टेक्स्ट इम्पोर्ट करें (.txt)
+          <label for="fileInput" class="file-input-label">
+            <span>📂</span> टेक्स्ट इम्पोर्ट (.txt)
           </label>
-          <input type="file" id="fileInput" accept=".txt, .md, .csv, text/plain">
+          <input type="file" id="fileInput" accept=".txt, text/plain">
         </div>
-
-        <div class="import-row">
-          <div class="note">💡 सीधे टाइप करें, पेस्ट करें या टेक्स्ट फ़ाइल चुनें</div>
-        </div>
+        
         <div class="error-msg" id="errorMsg"></div>
       </div>
 
       <!-- RIGHT COLUMN: VOICE CONTROLS -->
       <div class="control-panel">
         <div class="control-group">
-          <label><i>🌐</i> भाषा / Language</label>
+          <label><span>🌐</span> भाषा / Language</label>
           <select id="languageSelect">
-            <option value="hi-IN">हिंदी (Hindi)</option>
-            <option value="en-US" selected>English (US)</option>
-            <option value="en-GB">English (UK)</option>
-            <option value="pa-IN">ਪੰਜਾਬੀ (Punjabi)</option>
-            <option value="gu-IN">ગુજરાતી (Gujarati)</option>
+            <option value="hi">हिंदी (Hindi)</option>
+            <option value="en" selected>English</option>
+            <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+            <option value="gu">ગુજરાતી (Gujarati)</option>
           </select>
         </div>
 
         <div class="control-group">
-          <label><i>🎭</i> आवाज़ का अंदाज़ (Voice Style)</label>
-          <select id="styleSelect">
-            <option value="default">सामान्य (Default)</option>
-            <option value="news">न्यूज़ एंकर (News Anchor)</option>
-            <option value="bolchal">बोलचाल (Colloquial)</option>
-            <option value="kadak">कड़कदार (Authoritative)</option>
-            <option value="sweet">मधुर (Sweet)</option>
-          </select>
-        </div>
-
-        <div class="control-group">
-          <label><i>👤</i> लिंग (Gender)</label>
+          <label><span>👤</span> लिंग (Gender)</label>
           <div class="voice-gender-row">
-            <div class="gender-chip active" data-gender="female" id="femaleChip">
+            <div class="gender-chip active" id="femaleChip" data-gender="female">
               <span>♀️</span> महिला
             </div>
-            <div class="gender-chip" data-gender="male" id="maleChip">
+            <div class="gender-chip" id="maleChip" data-gender="male">
               <span>♂️</span> पुरुष
             </div>
           </div>
-          <div class="voice-info" id="voiceInfo">चुनी गई आवाज़: —</div>
         </div>
 
-        <div class="control-group">
-          <label><i>🎚️</i> आवाज़ की पिच (Pitch)</label>
-          <div class="range-wrapper">
-            <input type="range" id="pitchRange" min="0.5" max="1.8" step="0.05" value="1.0">
-            <span class="range-value" id="pitchValue">1.00</span>
-          </div>
-        </div>
-
-        <div class="control-group">
-          <label><i>⚡</i> बोलने की गति (Rate)</label>
-          <div class="range-wrapper">
-            <input type="range" id="rateRange" min="0.6" max="1.6" step="0.05" value="1.0">
-            <span class="range-value" id="rateValue">1.00</span>
-          </div>
-        </div>
-
+        <!-- BUTTONS -->
         <div class="speak-section">
           <button class="speak-btn" id="speakBtn">
-            <span>🔊</span> सुनें (Speak)
+            <span>🔊</span> सुनें
           </button>
-          <button class="stop-btn" id="stopBtn">
-            <span>⏹️</span> रोकें
-          </button>
-        </div>
-
-        <!-- RECORD & DOWNLOAD -->
-        <div class="record-section">
-          <button class="record-btn" id="recordBtn">
-            <span>🎙️</span> रिकॉर्ड करें
-          </button>
-          <button class="download-btn" id="downloadBtn" disabled>
-            <span>⬇️</span> डाउनलोड (.webm)
+          <button class="download-btn" id="downloadBtn">
+            <span>⬇️</span> डाउनलोड
           </button>
         </div>
-        <div class="status-badge" id="statusBadge" style="display:none;">
-          <span>●</span> <span id="statusText">रिकॉर्डिंग...</span>
+        <div style="font-size: 0.75rem; color: #6a7a9e; text-align: center; margin-top: -10px;">
+          * ध्यान दें: डाउनलोड फाइल को बजाने के लिए VLC या कोई म्यूजिक प्लेयर इस्तेमाल करें।
         </div>
-        <div class="note">🎧 रिकॉर्डिंग के बाद ऑडियो डाउनलोड करें</div>
       </div>
     </div>
   </div>
 
   <script>
-    (function() {
-      // ---------- DOM references ----------
-      const textInput = document.getElementById('textInput');
-      const languageSelect = document.getElementById('languageSelect');
-      const styleSelect = document.getElementById('styleSelect');
-      const pitchRange = document.getElementById('pitchRange');
-      const pitchValue = document.getElementById('pitchValue');
-      const rateRange = document.getElementById('rateRange');
-      const rateValue = document.getElementById('rateValue');
-      const speakBtn = document.getElementById('speakBtn');
-      const stopBtn = document.getElementById('stopBtn');
-      const pasteBtn = document.getElementById('pasteBtn');
-      const clearBtn = document.getElementById('clearBtn');
-      const fileInput = document.getElementById('fileInput');
-      const errorMsg = document.getElementById('errorMsg');
-      const femaleChip = document.getElementById('femaleChip');
-      const maleChip = document.getElementById('maleChip');
-      const voiceInfo = document.getElementById('voiceInfo');
-      const recordBtn = document.getElementById('recordBtn');
-      const downloadBtn = document.getElementById('downloadBtn');
-      const statusBadge = document.getElementById('statusBadge');
-      const statusText = document.getElementById('statusText');
+    // DOM Elements
+    const textInput = document.getElementById('textInput');
+    const languageSelect = document.getElementById('languageSelect');
+    const speakBtn = document.getElementById('speakBtn');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const femaleChip = document.getElementById('femaleChip');
+    const maleChip = document.getElementById('maleChip');
+    const errorMsg = document.getElementById('errorMsg');
+    const pasteBtn = document.getElementById('pasteBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const fileInput = document.getElementById('fileInput');
 
-      // ---------- state ----------
-      let currentGender = 'female';
-      let voices = [];
-      let speechSynthesis = window.speechSynthesis;
-      let isSpeaking = false;
+    // State
+    let currentGender = 'female';
+    let currentAudioUrl = null; // Stores the generated download URL
 
-      // Recording state
-      let mediaRecorder = null;
-      let recordedChunks = [];
-      let recordedBlob = null;
-      let audioStream = null;
-      let isRecording = false;
-      let audioContext = null;
-      let destination = null;
-      let sourceNode = null;
+    // Gender Selection
+    femaleChip.addEventListener('click', () => {
+      currentGender = 'female';
+      femaleChip.classList.add('active');
+      maleChip.classList.remove('active');
+    });
 
-      // ---------- helpers ----------
-      function updatePitchDisplay() {
-        pitchValue.textContent = parseFloat(pitchRange.value).toFixed(2);
+    maleChip.addEventListener('click', () => {
+      currentGender = 'male';
+      maleChip.classList.add('active');
+      femaleChip.classList.remove('active');
+    });
+
+    // Clear old audio data when text or settings change to prevent downloading wrong audio
+    function resetAudioData() {
+      if (currentAudioUrl) {
+        URL.revokeObjectURL(currentAudioUrl);
+        currentAudioUrl = null;
       }
-      function updateRateDisplay() {
-        rateValue.textContent = parseFloat(rateRange.value).toFixed(2);
+      errorMsg.textContent = '';
+    }
+
+    textInput.addEventListener('input', resetAudioData);
+    languageSelect.addEventListener('change', resetAudioData);
+
+    // ==========================================
+    // 1. SPEAK FUNCTION (Uses Native Browser TTS)
+    // ==========================================
+    speakBtn.addEventListener('click', () => {
+      const text = textInput.value.trim();
+      if (!text) {
+        errorMsg.textContent = '⚠️ कृपया पहले कुछ टेक्स्ट लिखें।';
+        return;
       }
-      pitchRange.addEventListener('input', updatePitchDisplay);
-      rateRange.addEventListener('input', updateRateDisplay);
-      updatePitchDisplay();
-      updateRateDisplay();
+      errorMsg.textContent = '';
 
-      // Gender chip toggle
-      femaleChip.addEventListener('click', () => {
-        currentGender = 'female';
-        femaleChip.classList.add('active');
-        maleChip.classList.remove('active');
-        updateVoiceInfo();
-      });
-      maleChip.addEventListener('click', () => {
-        currentGender = 'male';
-        maleChip.classList.add('active');
-        femaleChip.classList.remove('active');
-        updateVoiceInfo();
-      });
+      // Cancel if already speaking
+      window.speechSynthesis.cancel();
 
-      // ---------- load voices ----------
-      function loadVoices() {
-        voices = speechSynthesis.getVoices();
-        if (voices.length === 0) {
-          setTimeout(loadVoices, 200);
-        } else {
-          updateVoiceInfo();
-        }
-      }
-      loadVoices();
-      if (speechSynthesis.onvoiceschanged !== undefined) {
-        speechSynthesis.onvoiceschanged = () => {
-          loadVoices();
-          updateVoiceInfo();
-        };
-      }
+      const langCode = languageSelect.value;
+      const utterance = new SpeechSynthesisUtterance(text);
+      
+      // Set language
+      utterance.lang = langCode === 'hi' ? 'hi-IN' : 
+                       langCode === 'pa' ? 'pa-IN' : 
+                       langCode === 'gu' ? 'gu-IN' : 'en-US';
 
-      // ---------- Voice selection with robust gender matching ----------
-      function pickVoice(langCode) {
-        if (!voices.length) return null;
+      // Try to find a male/female voice
+      let voices = window.speechSynthesis.getVoices();
+      let filteredVoices = voices.filter(v => v.lang.includes(langCode));
 
-        const langLower = langCode.toLowerCase();
-        const baseLang = langLower.split('-')[0];
-
-        // 1) Filter by language
-        let langMatched = voices.filter(v => {
-          const vLang = v.lang.toLowerCase().replace('_', '-');
-          return vLang === langLower || vLang.startsWith(baseLang + '-') || vLang === baseLang;
+      if (filteredVoices.length > 0) {
+        let selectedVoice = filteredVoices.find(v => {
+          const name = v.name.toLowerCase();
+          const isFemale = name.includes('female') || name.includes('zira') || name.includes('heera') || name.includes('swara');
+          const isMale = name.includes('male') || name.includes('ravi') || name.includes('hemant');
+          return currentGender === 'female' ? isFemale : isMale;
         });
 
-        if (langMatched.length === 0) {
-          const langMap = { 'hi': 'hindi', 'en': 'english', 'pa': 'punjabi', 'gu': 'gujarati' };
-          const searchName = langMap[baseLang] || '';
-          if (searchName) {
-            langMatched = voices.filter(v => v.name.toLowerCase().includes(searchName));
-          }
-        }
-
-        if (langMatched.length === 0) langMatched = voices;
-
-        // 2) Separate by gender using strong heuristics on voice names
-        const femaleHints = [
-          'female', 'woman', 'girl', 'zira', 'samantha', 'susan', 'karen', 'moira',
-          'tessa', 'veena', 'lekha', 'priya', 'ananya', 'heera', 'kalpana', 'swara',
-          'google हिन्दी', 'google english', 'hazel', 'eva', 'linda', 'catherine'
-        ];
-        const maleHints = [
-          'male', 'man', 'boy', 'david', 'mark', 'george', 'daniel', 'alex',
-          'ravi', 'amit', 'karan', 'prakash', 'rishi', 'hemant', 'madhur',
-          'google uk english male', 'google us english male', 'fred', 'tom',
-          'james', 'john', 'peter', 'richard', 'steve', 'guy', 'aaron', 'arthur'
-        ];
-
-        function scoreGender(name) {
-          const n = name.toLowerCase();
-          let f = 0, m = 0;
-          femaleHints.forEach(h => { if (n.includes(h)) f += 2; });
-          maleHints.forEach(h => { if (n.includes(h)) m += 2; });
-          // Additional: if name contains "female" or "male" explicitly, strong signal
-          if (n.includes('female')) f += 5;
-          if (n.includes('male') && !n.includes('female')) m += 5;
-          return { femaleScore: f, maleScore: m };
-        }
-
-        // Score all language-matched voices
-        const scored = langMatched.map(v => {
-          const s = scoreGender(v.name);
-          return { voice: v, femaleScore: s.femaleScore, maleScore: s.maleScore };
-        });
-
-        // Sort by desired gender preference
-        scored.sort((a, b) => {
-          if (currentGender === 'female') {
-            return b.femaleScore - a.femaleScore;
-          } else {
-            return b.maleScore - a.maleScore;
-          }
-        });
-
-        // Pick the top one that actually has some score of the desired gender,
-        // but fall back to top overall if none matched.
-        const desiredKey = currentGender === 'female' ? 'femaleScore' : 'maleScore';
-        const best = scored.find(s => s[desiredKey] > 0);
-        if (best) return best.voice;
-
-        // If no voice matched desired gender strongly, try to find ANY female/male voice
-        // by scanning all voices in the same language (or all voices if none)
-        const allScored = voices.map(v => {
-          const s = scoreGender(v.name);
-          return { voice: v, femaleScore: s.femaleScore, maleScore: s.maleScore };
-        });
-        allScored.sort((a, b) => {
-          if (currentGender === 'female') return b.femaleScore - a.femaleScore;
-          else return b.maleScore - a.maleScore;
-        });
-        const globalBest = allScored.find(s => s[desiredKey] > 0);
-        if (globalBest) return globalBest.voice;
-
-        // Absolute fallback: return first language matched
-        return langMatched[0] || voices[0];
+        // Fallback to first available voice if specific gender not found
+        utterance.voice = selectedVoice || filteredVoices[0];
       }
 
-      function updateVoiceInfo() {
-        const langCode = languageSelect.value;
-        const voice = pickVoice(langCode);
-        if (voice) {
-          voiceInfo.textContent = `चुनी गई आवाज़: ${voice.name} (${voice.lang})`;
-        } else {
-          voiceInfo.textContent = 'चुनी गई आवाज़: उपलब्ध नहीं';
-        }
+      // Speak immediately (User click allows this now)
+      window.speechSynthesis.speak(utterance);
+    });
+
+    // ==========================================
+    // 2. DOWNLOAD FUNCTION (Uses Google TTS API)
+    // ==========================================
+    downloadBtn.addEventListener('click', async () => {
+      const text = textInput.value.trim();
+      if (!text) {
+        errorMsg.textContent = '⚠️ कृपया पहले कुछ टेक्स्ट लिखें।';
+        return;
       }
 
-      // Language change updates voice info
-      languageSelect.addEventListener('change', updateVoiceInfo);
-
-      // ---------- Apply style to utterance ----------
-      function applyStyleToUtterance(utterance) {
-        const style = styleSelect.value;
-        const basePitch = parseFloat(pitchRange.value);
-        const baseRate = parseFloat(rateRange.value);
-
-        let pitch = basePitch;
-        let rate = baseRate;
-
-        switch (style) {
-          case 'news':
-            pitch = Math.max(0.7, basePitch * 0.9);
-            rate = Math.min(1.3, baseRate * 1.05);
-            break;
-          case 'bolchal':
-            pitch = Math.min(1.6, basePitch * 1.1);
-            rate = Math.max(0.8, baseRate * 0.95);
-            break;
-          case 'kadak':
-            pitch = Math.max(0.6, basePitch * 0.8);
-            rate = Math.max(0.7, baseRate * 0.9);
-            break;
-          case 'sweet':
-            pitch = Math.min(1.8, basePitch * 1.2);
-            rate = Math.min(1.5, baseRate * 1.1);
-            break;
-          default:
-            pitch = basePitch;
-            rate = baseRate;
-        }
-
-        // Gender nudge: if male, slightly lower pitch; if female, slightly higher
-        if (currentGender === 'male') {
-          pitch = Math.max(0.5, pitch * 0.95);
-        } else {
-          pitch = Math.min(1.9, pitch * 1.03);
-        }
-
-        utterance.pitch = Math.min(2.0, Math.max(0.3, pitch));
-        utterance.rate = Math.min(2.0, Math.max(0.5, rate));
-        utterance.volume = 1.0;
+      // Check text length limit for free Google TTS API (approx 200 chars)
+      if (text.length > 200) {
+        errorMsg.textContent = '⚠️ डाउनलोड के लिए टेक्स्ट 200 अक्षरों से कम रखें (अभी ' + text.length + ' अक्षर हैं)।';
+        return;
       }
 
-      // ---------- Setup recording infrastructure ----------
-      async function setupRecording() {
-        try {
-          // Request mic permission (needed for MediaRecorder to work reliably)
-          audioStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-          // We don't actually record mic; we use it to keep the stream alive.
-          // We will use Web Audio API to capture the speech synthesis output.
-          // Note: Capturing TTS output directly is not standard, but we can route
-          // speech synthesis through an AudioContext destination to record it.
-          // However, SpeechSynthesis doesn't expose a node to connect.
-          // Common approach: Use MediaRecorder on a MediaStreamDestination,
-          // and play the TTS through an audio element with MediaElementSource.
-          // But SpeechSynthesis API doesn't give an audio element.
-          // Alternative: Use a server-side solution, but for client-side,
-          // we can use the "SpeechSynthesisUtterance" with a workaround:
-          // We'll create an AudioContext, a MediaStreamDestination,
-          // and a MediaRecorder recording from that destination.
-          // Then we need to route the TTS audio to that destination.
-          // Since we can't directly connect TTS to Web Audio, we'll use a trick:
-          // Play the TTS, and simultaneously record from the microphone (if user allows)
-          // OR use a more reliable method: Use the `MediaRecorder` on the system audio
-          // which is not possible in browsers due to security.
-          // So the most reliable method for client-side is:
-          // 1. Use `speechSynthesis` to speak
-          // 2. Simultaneously record from the default audio output using
-          //    `navigator.mediaDevices.getDisplayMedia({ audio: true })` – but that
-          //    requires screen share and user gesture.
-          // Given these constraints, we'll implement a simplified recording
-          // that records the microphone input while TTS plays through speakers.
-          // This will capture the voice from speakers (if mic picks it up),
-          // but quality may vary. For a better approach, we can use
-          // `AudioContext` with `createMediaStreamDestination` and
-          // route the TTS through an `AudioBufferSourceNode`? Not possible.
-          // So we'll proceed with the mic capture method as a fallback.
-          // To make it work, we need to connect the mic stream to a recorder.
-          // Actually, we can record the microphone while the TTS plays.
-          // The user should keep the speaker volume up.
-          // We'll start recording when they click "Record", then they can click "Speak".
-          // But we need the recording to capture the TTS audio.
-          // Let's implement: When "Record" is clicked, we start recording from mic.
-          // Then user clicks "Speak", TTS plays through speakers, mic picks it up.
-          // Then user clicks "Stop" (or after TTS ends) to stop recording.
-          // This is a pragmatic workaround.
-          // For better quality, we could try to use `speechSynthesis` with
-          // `MediaStreamAudioDestinationNode` via a hack, but it's not standard.
-          // We'll proceed with mic recording.
-          console.log('Recording setup ready (mic-based capture)');
-        } catch (err) {
-          console.warn('Mic permission denied or unavailable:', err);
-          errorMsg.textContent = '⚠️ रिकॉर्डिंग के लिए माइक्रोफ़ोन की अनुमति आवश्यक है।';
-        }
-      }
+      errorMsg.textContent = '⏳ ऑडियो तैयार हो रहा है, कृपया प्रतीक्षा करें...';
+      downloadBtn.disabled = true;
+      downloadBtn.innerHTML = '<span>⏳</span> रुकें...';
 
-      // Start recording
-      async function startRecording() {
-        if (isRecording) return;
-        if (isSpeaking) {
-          speechSynthesis.cancel();
-          isSpeaking = false;
-        }
+      const lang = languageSelect.value;
+      
+      // Fetch audio from Google Translate TTS
+      const url = `https://translate.google.com/translate_tts?ie=UTF-8&q=${encodeURIComponent(text)}&tl=${lang}&client=tw-ob`;
 
-        try {
-          // Get mic stream
-          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-          audioStream = stream;
+      try {
+        const response = await fetch(url);
+        if (!response.ok) throw new Error('Network response was not ok');
+        
+        const blob = await response.blob();
 
-          // Determine mime type
-          let mimeType = 'audio/webm';
-          if (!MediaRecorder.isTypeSupported(mimeType)) {
-            mimeType = 'audio/ogg';
-          }
-          if (!MediaRecorder.isTypeSupported(mimeType)) {
-            mimeType = 'audio/mp4';
-          }
-          if (!MediaRecorder.isTypeSupported(mimeType)) {
-            mimeType = ''; // let browser decide
-          }
+        // Create download link
+        if (currentAudioUrl) URL.revokeObjectURL(currentAudioUrl);
+        currentAudioUrl = URL.createObjectURL(blob);
 
-          const options = mimeType ? { mimeType } : {};
-          mediaRecorder = new MediaRecorder(stream, options);
-          recordedChunks = [];
-
-          mediaRecorder.ondataavailable = (event) => {
-            if (event.data && event.data.size > 0) {
-              recordedChunks.push(event.data);
-            }
-          };
-
-          mediaRecorder.onstop = () => {
-            const blob = new Blob(recordedChunks, { type: mediaRecorder.mimeType || 'audio/webm' });
-            recordedBlob = blob;
-            downloadBtn.disabled = false;
-            statusText.textContent = 'रिकॉर्डिंग पूरी हुई ✓';
-            statusBadge.style.display = 'inline-flex';
-            setTimeout(() => {
-              statusBadge.style.display = 'none';
-            }, 2500);
-          };
-
-          mediaRecorder.onerror = (e) => {
-            console.error('MediaRecorder error:', e);
-            errorMsg.textContent = '🔴 रिकॉर्डिंग में त्रुटि।';
-            stopRecording();
-          };
-
-          mediaRecorder.start(100);
-          isRecording = true;
-          recordBtn.classList.add('recording');
-          recordBtn.innerHTML = '<span>⏺️</span> रिकॉर्डिंग...';
-          statusText.textContent = 'रिकॉर्डिंग चालू है... बोलने के लिए "सुनें" दबाएँ';
-          statusBadge.style.display = 'inline-flex';
-          errorMsg.textContent = '';
-
-          // Automatically start speaking after short delay
-          setTimeout(() => {
-            if (isRecording) {
-              speakText();
-            }
-          }, 400);
-
-        } catch (err) {
-          console.error('Recording start error:', err);
-          errorMsg.textContent = '⚠️ रिकॉर्डिंग शुरू नहीं हो पाई। कृपया माइक्रोफ़ोन अनुमति दें।';
-          isRecording = false;
-        }
-      }
-
-      // Stop recording
-      function stopRecording() {
-        if (mediaRecorder && mediaRecorder.state !== 'inactive') {
-          mediaRecorder.stop();
-        }
-        if (audioStream) {
-          audioStream.getTracks().forEach(track => track.stop());
-          audioStream = null;
-        }
-        isRecording = false;
-        recordBtn.classList.remove('recording');
-        recordBtn.innerHTML = '<span>🎙️</span> रिकॉर्ड करें';
-        statusText.textContent = 'रिकॉर्डिंग रोक दी गई';
-        setTimeout(() => {
-          statusBadge.style.display = 'none';
-        }, 1500);
-
-        // Also stop speech if speaking
-        if (isSpeaking) {
-          speechSynthesis.cancel();
-          isSpeaking = false;
-        }
-      }
-
-      // Download recording
-      function downloadRecording() {
-        if (!recordedBlob) {
-          errorMsg.textContent = '⚠️ पहले रिकॉर्डिंग करें।';
-          return;
-        }
-        const url = URL.createObjectURL(recordedBlob);
+        // Trigger download
         const a = document.createElement('a');
-        a.href = url;
-        const ext = recordedBlob.type.includes('webm') ? 'webm' :
-                    recordedBlob.type.includes('ogg') ? 'ogg' :
-                    recordedBlob.type.includes('mp4') ? 'm4a' : 'webm';
-        a.download = `vaakspeech-recording.${ext}`;
+        a.href = currentAudioUrl;
+        a.download = `VakSpeech_${lang}_${Date.now()}.mp3`;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
-        URL.revokeObjectURL(url);
 
-        // Reset download button after download
-        downloadBtn.disabled = true;
-        recordedBlob = null;
-        recordedChunks = [];
-        errorMsg.textContent = '';
-        statusBadge.style.display = 'none';
+        errorMsg.style.color = '#20c997';
+        errorMsg.textContent = '✅ डाउनलोड सफल! (VLC प्लेयर में बजाएं)';
+
+      } catch (error) {
+        console.error(error);
+        errorMsg.style.color = '#ff7b9c';
+        errorMsg.textContent = '❌ डाउनलोड विफल रहा। कृपया इंटरनेट चेक करें या टेक्स्ट छोटा करें।';
+      } finally {
+        downloadBtn.disabled = false;
+        downloadBtn.innerHTML = '<span>⬇️</span> डाउनलोड';
       }
+    });
 
-      // ---------- speak function (modified to work with recording) ----------
-      function speakText() {
-        const text = textInput.value.trim();
-        if (!text) {
-          errorMsg.textContent = '⚠️ कृपया पहले कुछ टेक्स्ट लिखें या पेस्ट करें।';
-          return;
+    // ==========================================
+    // 3. UTILITY FUNCTIONS (Paste, Clear, Import)
+    // ==========================================
+    pasteBtn.addEventListener('click', async () => {
+      try {
+        const text = await navigator.clipboard.readText();
+        if (text) {
+          textInput.value = text;
+          resetAudioData();
         }
-        errorMsg.textContent = '';
-
-        if (speechSynthesis.speaking) {
-          speechSynthesis.cancel();
-        }
-
-        setTimeout(() => {
-          const langCode = languageSelect.value;
-          const voice = pickVoice(langCode);
-          const utterance = new SpeechSynthesisUtterance(text);
-
-          if (voice) {
-            utterance.voice = voice;
-            utterance.lang = langCode;
-          } else {
-            utterance.lang = langCode;
-          }
-
-          applyStyleToUtterance(utterance);
-
-          utterance.onstart = () => {
-            isSpeaking = true;
-            speakBtn.disabled = true;
-            stopBtn.style.opacity = '1';
-            if (isRecording) {
-              statusText.textContent = 'बोल रहा है... रिकॉर्डिंग जारी';
-            }
-          };
-
-          utterance.onend = () => {
-            isSpeaking = false;
-            speakBtn.disabled = false;
-            stopBtn.style.opacity = '0.7';
-            // If recording, stop after a short delay to capture trailing audio
-            if (isRecording) {
-              setTimeout(() => {
-                if (isRecording) {
-                  stopRecording();
-                }
-              }, 1200);
-            }
-          };
-
-          utterance.onerror = (e) => {
-            console.error('Speech error:', e);
-            if (e.error !== 'interrupted') {
-              errorMsg.textContent = '🔇 आवाज़ नहीं बन पाई। कृपया दोबारा प्रयास करें।';
-            }
-            isSpeaking = false;
-            speakBtn.disabled = false;
-          };
-
-          speechSynthesis.speak(utterance);
-
-          // Update voice info
-          updateVoiceInfo();
-
-        }, 50);
+      } catch (err) {
+        errorMsg.textContent = '⚠️ पेस्ट नहीं हो पाया। कृपया मैन्युअल रूप से Ctrl+V दबाएं।';
       }
+    });
 
-      // ---------- stop speaking ----------
-      function stopSpeaking() {
-        if (speechSynthesis.speaking) {
-          speechSynthesis.cancel();
-          isSpeaking = false;
-          speakBtn.disabled = false;
-          errorMsg.textContent = '';
-        }
-        if (isRecording) {
-          stopRecording();
-        }
-      }
+    clearBtn.addEventListener('click', () => {
+      textInput.value = '';
+      resetAudioData();
+    });
 
-      // ---------- Event listeners ----------
-      speakBtn.addEventListener('click', speakText);
-      stopBtn.addEventListener('click', stopSpeaking);
+    fileInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        textInput.value = ev.target.result;
+        resetAudioData();
+      };
+      reader.readAsText(file);
+      fileInput.value = '';
+    });
 
-      recordBtn.addEventListener('click', () => {
-        if (isRecording) {
-          stopRecording();
-        } else {
-          startRecording();
-        }
-      });
-
-      downloadBtn.addEventListener('click', downloadRecording);
-
-      // Paste from clipboard
-      pasteBtn.addEventListener('click', async () => {
-        try {
-          const clipboardText = await navigator.clipboard.readText();
-          if (clipboardText) {
-            textInput.value = clipboardText;
-            errorMsg.textContent = '';
-          } else {
-            errorMsg.textContent = '📭 क्लिपबोर्ड खाली है।';
-          }
-        } catch (err) {
-          errorMsg.textContent = '⚠️ क्लिपबोर्ड से पढ़ने की अनुमति नहीं है। कृपया मैन्युअल रूप से पेस्ट करें (Ctrl+V)।';
-        }
-      });
-
-      // Clear text
-      clearBtn.addEventListener('click', () => {
-        textInput.value = '';
-        errorMsg.textContent = '';
-      });
-
-      // File import
-      fileInput.addEventListener('change', (e) => {
-        const file = e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          textInput.value = ev.target.result;
-          errorMsg.textContent = '';
-        };
-        reader.onerror = () => {
-          errorMsg.textContent = '❌ फ़ाइल पढ़ने में त्रुटि।';
-        };
-        reader.readAsText(file);
-        fileInput.value = '';
-      });
-
-      // Initial voice info
-      setTimeout(updateVoiceInfo, 300);
-
-      // Stop button opacity
-      stopBtn.style.opacity = '0.7';
-
-      // Clean up on unload
-      window.addEventListener('beforeunload', () => {
-        if (speechSynthesis.speaking) speechSynthesis.cancel();
-        if (isRecording) stopRecording();
-      });
-
-      // Pre-request mic permission on first interaction (optional)
-      document.addEventListener('click', function initMic() {
-        if (audioStream === null) {
-          navigator.mediaDevices.getUserMedia({ audio: true })
-            .then(stream => {
-              audioStream = stream;
-              console.log('Mic permission granted for recording.');
-            })
-            .catch(() => {});
-        }
-        document.removeEventListener('click', initMic);
-      }, { once: true });
-
-    })();
+    // Load voices for Native TTS
+    window.speechSynthesis.onvoiceschanged = () => {
+      window.speechSynthesis.getVoices();
+    };
   </script>
 </body>
 </html>
