@@ -1,71 +1,672 @@
+```html
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>✨ वाक्‌स्पीच · टेक्स्ट टू स्पीच</title>
+  <title>वाक्‌स्पीच · टेक्स्ट टू स्पीच (उन्नत संस्करण)</title>
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Roboto, system-ui, sans-serif; }
-    body { background: linear-gradient(145deg, #0b0e1a 0%, #1a1f2f 100%); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
-    .app-container { max-width: 1200px; width: 100%; background: rgba(20, 25, 40, 0.8); backdrop-filter: blur(12px); border-radius: 48px; padding: 32px 36px; box-shadow: 0 30px 60px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.06) inset; border: 1px solid rgba(255, 255, 255, 0.1); }
-    h1 { font-size: 2.4rem; font-weight: 600; background: linear-gradient(135deg, #ffffff 0%, #a9c9ff 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 8px; display: flex; align-items: center; gap: 12px; }
-    h1 span { font-size: 2.2rem; }
-    .subhead { color: #9aa7c9; font-size: 1rem; margin-bottom: 28px; border-left: 4px solid #4a6cf7; padding-left: 16px; background: linear-gradient(90deg, rgba(74, 108, 247, 0.1), transparent); border-radius: 0 8px 8px 0; }
-    .two-col { display: grid; grid-template-columns: 1.4fr 0.9fr; gap: 30px; }
-    .input-area { display: flex; flex-direction: column; gap: 18px; }
-    textarea { width: 100%; height: 280px; background: #0f1422; border: 1.5px solid #2f3852; border-radius: 28px; padding: 22px 24px; color: #f0f4ff; font-size: 1.1rem; line-height: 1.6; resize: vertical; outline: none; transition: 0.25s; box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4); }
-    textarea:focus { border-color: #4a6cf7; box-shadow: 0 0 0 4px rgba(74, 108, 247, 0.2); }
-    .toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-    .btn { background: #222a3d; border: none; color: #d0dbf5; padding: 12px 24px; border-radius: 60px; font-size: 0.95rem; font-weight: 500; display: inline-flex; align-items: center; gap: 10px; cursor: pointer; transition: 0.2s; border: 1px solid #333e5c; }
-    .btn:hover { background: #2d3752; border-color: #4a6cf7; color: white; transform: translateY(-2px); }
-    .control-panel { background: #0e1320; border-radius: 32px; padding: 24px; border: 1px solid #28304a; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5); display: flex; flex-direction: column; gap: 22px; }
-    .control-group { display: flex; flex-direction: column; gap: 10px; }
-    .control-group label { font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: #8f9dc9; display: flex; align-items: center; gap: 8px; }
-    select, .range-wrapper { background: #1a1f30; border: 1.5px solid #2b344d; border-radius: 18px; padding: 12px 18px; color: #f0f4ff; font-size: 0.95rem; outline: none; transition: 0.2s; width: 100%; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%239aa7c9' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; }
-    .range-wrapper { display: flex; align-items: center; gap: 15px; }
-    input[type="range"] { flex: 1; -webkit-appearance: none; background: #2b344d; height: 6px; border-radius: 10px; outline: none; }
-    input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%; background: #4a6cf7; box-shadow: 0 0 10px #4a6cf7; border: 2px solid white; }
-    .range-value { min-width: 45px; text-align: right; font-weight: 500; color: #b7c3e6; font-size: 0.95rem; }
-    .voice-gender-row { display: flex; gap: 16px; }
-    .gender-chip { flex: 1; background: #1a1f30; border: 1.5px solid #2b344d; border-radius: 40px; padding: 12px 0; text-align: center; font-weight: 500; color: #b7c3e6; cursor: pointer; transition: 0.2s; display: flex; align-items: center; justify-content: center; gap: 8px; }
-    .gender-chip.active { background: #3b5bdb; border-color: #4a6cf7; color: white; box-shadow: 0 0 18px rgba(74, 108, 247, 0.5); }
-    .action-buttons { display: flex; gap: 14px; margin-top: 10px; }
-    .speak-btn { flex: 1.5; background: linear-gradient(135deg, #28a745, #20c997); border: none; color: white; padding: 18px 24px; border-radius: 60px; font-size: 1.1rem; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; transition: 0.2s; }
-    .speak-btn:hover { transform: translateY(-3px); box-shadow: 0 16px 32px rgba(40, 167, 69, 0.5); }
-    .download-btn { flex: 1.5; background: linear-gradient(135deg, #6f42c1, #8b5cf6); border: none; color: white; padding: 18px 24px; border-radius: 60px; font-size: 1.1rem; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; transition: 0.2s; }
-    .download-btn:hover { transform: translateY(-3px); box-shadow: 0 16px 32px rgba(111, 66, 193, 0.5); }
-    .download-btn:disabled { opacity: 0.6; pointer-events: none; transform: none; }
-    .stop-btn { flex: 1; background: #2d2f3e; border: 1px solid #4a4e6b; color: #dfe3f0; border-radius: 60px; font-size: 1.1rem; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; transition: 0.2s; }
-    .stop-btn:hover { background: #3e4158; border-color: #ff5e7c; color: #ffb3c1; }
-    .file-input-label { background: #222a3d; border: 1.5px dashed #3b4a6b; border-radius: 18px; padding: 12px 18px; color: #b7c3e6; cursor: pointer; font-size: 0.9rem; display: flex; align-items: center; gap: 10px; flex: 1; justify-content: center; }
-    #fileInput { display: none; }
-    .error-msg { color: #ff7b9c; font-size: 0.85rem; margin-top: 4px; min-height: 20px; }
-    @media (max-width: 820px) { .app-container { padding: 24px 20px; } .two-col { grid-template-columns: 1fr; gap: 24px; } .action-buttons { flex-direction: column; } }
+    :root {
+      --bg-1: #0b0e1a;
+      --bg-2: #171d2e;
+      --panel: rgba(20, 25, 40, 0.86);
+      --card: #0e1320;
+      --input: #141a2b;
+      --border: #28324d;
+      --accent: #4a6cf7;
+      --accent-soft: rgba(74, 108, 247, 0.16);
+      --text: #f0f4ff;
+      --muted: #9aa7c9;
+      --success: #20c997;
+      --warn: #f59f00;
+      --danger: #ff6b8b;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', 'Noto Sans Devanagari', Roboto, system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(145deg, var(--bg-1) 0%, var(--bg-2) 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      color: var(--text);
+    }
+
+    .app-container {
+      max-width: 1180px;
+      width: 100%;
+      background: var(--panel);
+      backdrop-filter: blur(12px);
+      border-radius: 36px;
+      padding: 28px 32px;
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: clamp(1.7rem, 3vw, 2.3rem);
+      font-weight: 700;
+      background: linear-gradient(135deg, #ffffff 0%, #a9c9ff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(74, 108, 247, 0.14);
+      border: 1px solid rgba(74, 108, 247, 0.35);
+      color: #c7d6ff;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 500;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 8px var(--success);
+    }
+
+    .status-dot.speaking {
+      background: #4a6cf7;
+      box-shadow: 0 0 10px #4a6cf7;
+      animation: pulse 1.1s infinite;
+    }
+
+    .status-dot.paused {
+      background: var(--warn);
+      box-shadow: 0 0 8px var(--warn);
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.55; }
+    }
+
+    .subhead {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+      border-left: 4px solid var(--accent);
+      padding: 6px 14px;
+      background: linear-gradient(90deg, rgba(74, 108, 247, 0.12), transparent);
+      border-radius: 0 10px 10px 0;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .input-area {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .textarea-wrap {
+      position: relative;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 290px;
+      background: #0f1422;
+      border: 1.5px solid #2f3852;
+      border-radius: 24px;
+      padding: 20px 22px 44px;
+      color: var(--text);
+      font-size: 1.06rem;
+      line-height: 1.65;
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(74, 108, 247, 0.2);
+    }
+
+    .text-meta {
+      position: absolute;
+      bottom: 12px;
+      left: 18px;
+      right: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: #8290b5;
+      pointer-events: none;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn {
+      background: #222a3d;
+      border: 1px solid #333e5c;
+      color: #d0dbf5;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+
+    .btn:hover {
+      background: #2d3752;
+      border-color: var(--accent);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .btn-sm {
+      padding: 7px 13px;
+      font-size: 0.82rem;
+    }
+
+    .file-input-label {
+      background: #222a3d;
+      border: 1.5px dashed #3b4a6b;
+      border-radius: 999px;
+      padding: 10px 18px;
+      color: #b7c3e6;
+      cursor: pointer;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: 0.18s;
+    }
+
+    .file-input-label:hover {
+      border-color: var(--accent);
+      color: #ffffff;
+      background: #2a344c;
+    }
+
+    #fileInput {
+      display: none;
+    }
+
+    .sample-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      background: rgba(15, 20, 34, 0.7);
+      border: 1px solid #232c45;
+      border-radius: 18px;
+      padding: 10px 14px;
+    }
+
+    .sample-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-right: 4px;
+    }
+
+    .progress-bar-wrap {
+      width: 100%;
+      height: 6px;
+      background: #1b2236;
+      border-radius: 999px;
+      overflow: hidden;
+      display: none;
+    }
+
+    .progress-bar-wrap.visible {
+      display: block;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #4a6cf7, #20c997);
+      transition: width 0.25s ease;
+    }
+
+    .message-box {
+      font-size: 0.88rem;
+      min-height: 22px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    .message-box.error { color: var(--danger); }
+    .message-box.success { color: var(--success); }
+    .message-box.warn { color: #ffd166; }
+
+    .control-panel {
+      background: var(--card);
+      border-radius: 28px;
+      padding: 22px;
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .control-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .control-group label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #8f9dc9;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .inline-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: #a9b6da;
+      cursor: pointer;
+      text-transform: none !important;
+      letter-spacing: 0 !important;
+      font-weight: 500 !important;
+    }
+
+    .inline-check input {
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    select {
+      background-color: #1a1f30;
+      border: 1.5px solid #2b344d;
+      border-radius: 16px;
+      padding: 11px 38px 11px 15px;
+      color: var(--text);
+      font-size: 0.93rem;
+      outline: none;
+      transition: 0.2s;
+      width: 100%;
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%239aa7c9' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      cursor: pointer;
+    }
+
+    select:focus {
+      border-color: var(--accent);
+    }
+
+    .voice-select-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .voice-select-row select {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .test-voice-btn {
+      background: #1f2842;
+      border: 1.5px solid #35446b;
+      color: #dbe6ff;
+      border-radius: 16px;
+      padding: 0 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.18s;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .test-voice-btn:hover {
+      background: #2b3960;
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .voice-note {
+      font-size: 0.78rem;
+      line-height: 1.4;
+      color: #9bb0df;
+      background: rgba(74, 108, 247, 0.08);
+      border: 1px solid rgba(74, 108, 247, 0.22);
+      border-radius: 12px;
+      padding: 8px 11px;
+    }
+
+    .voice-note.warn {
+      color: #ffe08a;
+      background: rgba(245, 159, 0, 0.1);
+      border-color: rgba(245, 159, 0, 0.32);
+    }
+
+    .range-wrapper {
+      background: #1a1f30;
+      border: 1.5px solid #2b344d;
+      border-radius: 16px;
+      padding: 10px 15px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    input[type="range"] {
+      flex: 1;
+      -webkit-appearance: none;
+      appearance: none;
+      background: #2b344d;
+      height: 6px;
+      border-radius: 10px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px rgba(74, 108, 247, 0.75);
+      border: 2px solid #ffffff;
+    }
+
+    .range-value {
+      min-width: 44px;
+      text-align: right;
+      font-weight: 600;
+      color: #c7d3f5;
+      font-size: 0.9rem;
+    }
+
+    .voice-gender-row {
+      display: flex;
+      gap: 12px;
+    }
+
+    .gender-chip {
+      flex: 1;
+      background: #1a1f30;
+      border: 1.5px solid #2b344d;
+      border-radius: 999px;
+      padding: 11px 10px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 0.94rem;
+      color: #b7c3e6;
+      cursor: pointer;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .gender-chip:hover {
+      border-color: #4a6cf7;
+      color: #ffffff;
+    }
+
+    .gender-chip.active {
+      background: #3b5bdb;
+      border-color: #6b8afd;
+      color: #ffffff;
+      box-shadow: 0 0 16px rgba(74, 108, 247, 0.45);
+    }
+
+    .sliders-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .speak-btn {
+      flex: 1.5;
+      background: linear-gradient(135deg, #28a745, #20c997);
+      border: none;
+      color: #ffffff;
+      padding: 15px 18px;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .speak-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(32, 201, 151, 0.4);
+    }
+
+    .pause-btn {
+      flex: 1;
+      background: #232c44;
+      border: 1px solid #3c4b75;
+      color: #e3ebff;
+      padding: 15px 14px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .pause-btn:hover:not(:disabled) {
+      background: #2f3b5b;
+      border-color: var(--warn);
+      color: #ffe08a;
+    }
+
+    .pause-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .stop-btn {
+      flex: 0.9;
+      background: #2d2f3e;
+      border: 1px solid #4a4e6b;
+      color: #dfe3f0;
+      padding: 15px 14px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .stop-btn:hover {
+      background: #3e4158;
+      border-color: var(--danger);
+      color: #ffb3c1;
+    }
+
+    .download-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #6f42c1, #8b5cf6);
+      border: none;
+      color: #ffffff;
+      padding: 14px 20px;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .download-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(139, 92, 246, 0.45);
+    }
+
+    .download-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    @media (max-width: 860px) {
+      .app-container {
+        padding: 20px 18px;
+        border-radius: 26px;
+      }
+      .two-col {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      .sliders-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .action-buttons {
+        flex-wrap: wrap;
+      }
+      .speak-btn {
+        flex: 1 1 100%;
+      }
+      .pause-btn, .stop-btn {
+        flex: 1;
+      }
+    }
   </style>
 </head>
 <body>
   <div class="app-container">
-    <h1><span>🗣️</span> वाक्‌स्पीच</h1>
-    <div class="subhead">हिंदी · English · ਪੰਜਾਬੀ · ગુજરાતી — पुरुष/महिला आवाज़ और स्टाइल के साथ डाउनलोड करें</div>
+    <div class="header-row">
+      <h1><span>🗣️</span> वाक्‌स्पीच</h1>
+      <div class="status-pill" id="statusPill">
+        <span class="status-dot" id="statusDot"></span>
+        <span id="statusText">तैयार है</span>
+      </div>
+    </div>
+
+    <div class="subhead">
+      हिंदी · English · ਪੰਜਾਬੀ · ગુજરાતી — स्पष्ट पुरुष/महिला आवाज़ चयन, लाइव वॉइस लिस्ट और स्मूथ प्लेबैक
+    </div>
 
     <div class="two-col">
+      <!-- Left: Text Input & Tools -->
       <div class="input-area">
-        <textarea id="textInput" placeholder="यहाँ टेक्स्ट लिखें या पेस्ट करें..."></textarea>
-        <div class="toolbar">
-          <button class="btn" id="pasteBtn"><span>📋</span> पेस्ट करें</button>
-          <button class="btn" id="clearBtn"><span>🗑️</span> साफ़ करें</button>
-          <label for="fileInput" class="file-input-label"><span>📂</span> टेक्स्ट इम्पोर्ट (.txt)</label>
-          <input type="file" id="fileInput" accept=".txt, text/plain">
+        <div class="textarea-wrap">
+          <textarea id="textInput" placeholder="यहाँ टेक्स्ट लिखें या पेस्ट करें...">नमस्ते! वाक्‌स्पीच में आपका स्वागत है। अब आप आसानी से पुरुष और महिला आवाज़ बदल सकते हैं और अपने डिवाइस की सभी आवाज़ों को सुन सकते हैं।</textarea>
+          <div class="text-meta">
+            <span id="charCount">0 अक्षर · 0 शब्द</span>
+            <span id="chunkProgress"></span>
+          </div>
         </div>
-        <div class="error-msg" id="errorMsg"></div>
+
+        <div class="progress-bar-wrap" id="progressBarWrap">
+          <div class="progress-bar-fill" id="progressBarFill"></div>
+        </div>
+
+        <div class="toolbar">
+          <button type="button" class="btn" id="pasteBtn"><span>📋</span> पेस्ट करें</button>
+          <button type="button" class="btn" id="clearBtn"><span>🗑️</span> साफ़ करें</button>
+          <label for="fileInput" class="file-input-label"><span>📂</span> टेक्स्ट इम्पोर्ट (.txt)</label>
+          <input type="file" id="fileInput" accept=".txt,text/plain">
+        </div>
+
+        <div class="sample-row">
+          <span class="sample-label">नमूना टेक्स्ट:</span>
+          <button type="button" class="btn btn-sm sample-btn" data-lang="hi-IN">हिंदी</button>
+          <button type="button" class="btn btn-sm sample-btn" data-lang="en-IN">English</button>
+          <button type="button" class="btn btn-sm sample-btn" data-lang="pa-IN">ਪੰਜਾਬੀ</button>
+          <button type="button" class="btn btn-sm sample-btn" data-lang="gu-IN">ગુજરાતી</button>
+        </div>
+
+        <div class="message-box" id="errorMsg" role="status" aria-live="polite"></div>
       </div>
 
+      <!-- Right: Voice & Playback Controls -->
       <div class="control-panel">
         <div class="control-group">
-          <label><span>🌐</span> भाषा / Language</label>
+          <label for="languageSelect"><span>🌐</span> भाषा / Language</label>
           <select id="languageSelect">
-            <option value="hi-IN">हिंदी (Hindi)</option>
-            <option value="en-US" selected>English (US)</option>
+            <option value="hi-IN" selected>हिंदी (Hindi - India)</option>
+            <option value="en-IN">English (India)</option>
+            <option value="en-US">English (US)</option>
             <option value="en-GB">English (UK)</option>
             <option value="pa-IN">ਪੰਜਾਬੀ (Punjabi)</option>
             <option value="gu-IN">ગુજરાતી (Gujarati)</option>
@@ -73,7 +674,34 @@
         </div>
 
         <div class="control-group">
-          <label><span>🎭</span> आवाज़ का अंदाज़ (Style)</label>
+          <label><span>👤</span> लिंग (Gender)</label>
+          <div class="voice-gender-row">
+            <button type="button" class="gender-chip" id="femaleChip" aria-pressed="false"><span>♀️</span> महिला</button>
+            <button type="button" class="gender-chip active" id="maleChip" aria-pressed="true"><span>♂️</span> पुरुष</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <div class="control-label-row">
+            <label for="voiceSelect"><span>🎙️</span> आवाज़ चुनें (Voice)</label>
+            <label class="inline-check">
+              <input type="checkbox" id="showAllVoices">
+              सभी आवाज़ें
+            </label>
+          </div>
+          <div class="voice-select-row">
+            <select id="voiceSelect">
+              <option value="">आवाज़ें लोड हो रही हैं...</option>
+            </select>
+            <button type="button" class="test-voice-btn" id="testVoiceBtn" title="चुनी हुई आवाज़ का नमूना सुनें">
+              <span>▶</span> टेस्ट
+            </button>
+          </div>
+          <div class="voice-note" id="voiceNote">डिवाइस की आवाज़ें खोजी जा रही हैं...</div>
+        </div>
+
+        <div class="control-group">
+          <label for="styleSelect"><span>🎭</span> आवाज़ का अंदाज़ (Style)</label>
           <select id="styleSelect">
             <option value="default">सामान्य (Default)</option>
             <option value="news">न्यूज़ एंकर (News Anchor)</option>
@@ -83,51 +711,53 @@
           </select>
         </div>
 
-        <div class="control-group">
-          <label><span>👤</span> लिंग (Gender)</label>
-          <div class="voice-gender-row">
-            <div class="gender-chip active" id="femaleChip"><span>♀️</span> महिला</div>
-            <div class="gender-chip" id="maleChip"><span>♂️</span> पुरुष</div>
+        <div class="sliders-grid">
+          <div class="control-group">
+            <label for="pitchRange"><span>🎚️</span> पिच (Pitch)</label>
+            <div class="range-wrapper">
+              <input type="range" id="pitchRange" min="0.5" max="1.6" step="0.05" value="1.0">
+              <span class="range-value" id="pitchValue">1.00</span>
+            </div>
           </div>
-        </div>
 
-        <div class="control-group">
-          <label><span>🎚️</span> आवाज़ की पिच (Pitch)</label>
-          <div class="range-wrapper">
-            <input type="range" id="pitchRange" min="0.5" max="1.8" step="0.05" value="1.0">
-            <span class="range-value" id="pitchValue">1.00</span>
-          </div>
-        </div>
-
-        <div class="control-group">
-          <label><span>⚡</span> बोलने की गति (Rate)</label>
-          <div class="range-wrapper">
-            <input type="range" id="rateRange" min="0.6" max="1.6" step="0.05" value="1.0">
-            <span class="range-value" id="rateValue">1.00</span>
+          <div class="control-group">
+            <label for="rateRange"><span>⚡</span> गति (Rate)</label>
+            <div class="range-wrapper">
+              <input type="range" id="rateRange" min="0.6" max="1.6" step="0.05" value="1.0">
+              <span class="range-value" id="rateValue">1.00</span>
+            </div>
           </div>
         </div>
 
         <div class="action-buttons">
-          <button class="speak-btn" id="speakBtn"><span>🔊</span> सुनें</button>
-          <button class="stop-btn" id="stopBtn"><span>⏹️</span> रोकें</button>
+          <button type="button" class="speak-btn" id="speakBtn"><span>🔊</span> सुनें</button>
+          <button type="button" class="pause-btn" id="pauseBtn" disabled><span>⏸️</span> रोकें</button>
+          <button type="button" class="stop-btn" id="stopBtn"><span>⏹️</span> बंद</button>
         </div>
-        
-        <div class="action-buttons">
-          <button class="download-btn" id="downloadBtn" style="flex: 1;"><span>⬇️</span> MP3 डाउनलोड</button>
-        </div>
+
+        <button type="button" class="download-btn" id="downloadBtn"><span>⬇️</span> MP3 डाउनलोड</button>
       </div>
     </div>
   </div>
 
   <script>
     const textInput = document.getElementById('textInput');
+    const charCount = document.getElementById('charCount');
+    const chunkProgress = document.getElementById('chunkProgress');
+    const progressBarWrap = document.getElementById('progressBarWrap');
+    const progressBarFill = document.getElementById('progressBarFill');
     const languageSelect = document.getElementById('languageSelect');
+    const voiceSelect = document.getElementById('voiceSelect');
+    const showAllVoices = document.getElementById('showAllVoices');
+    const testVoiceBtn = document.getElementById('testVoiceBtn');
+    const voiceNote = document.getElementById('voiceNote');
     const styleSelect = document.getElementById('styleSelect');
     const pitchRange = document.getElementById('pitchRange');
     const pitchValue = document.getElementById('pitchValue');
     const rateRange = document.getElementById('rateRange');
     const rateValue = document.getElementById('rateValue');
     const speakBtn = document.getElementById('speakBtn');
+    const pauseBtn = document.getElementById('pauseBtn');
     const stopBtn = document.getElementById('stopBtn');
     const downloadBtn = document.getElementById('downloadBtn');
     const pasteBtn = document.getElementById('pasteBtn');
@@ -136,233 +766,677 @@
     const errorMsg = document.getElementById('errorMsg');
     const femaleChip = document.getElementById('femaleChip');
     const maleChip = document.getElementById('maleChip');
+    const statusDot = document.getElementById('statusDot');
+    const statusText = document.getElementById('statusText');
 
-    let currentGender = 'female';
-    let voices = [];
-    const speechSynthesis = window.speechSynthesis;
+    const synth = window.speechSynthesis;
 
-    // UI Updates
-    pitchRange.addEventListener('input', () => pitchValue.textContent = parseFloat(pitchRange.value).toFixed(2));
-    rateRange.addEventListener('input', () => rateValue.textContent = parseFloat(rateRange.value).toFixed(2));
-    
-    femaleChip.addEventListener('click', () => { 
-      currentGender = 'female'; 
-      femaleChip.classList.add('active'); 
-      maleChip.classList.remove('active'); 
-      // Default female pitch
-      pitchRange.value = 1.0; 
-      pitchValue.textContent = '1.00';
-    });
-    
-    maleChip.addEventListener('click', () => { 
-      currentGender = 'male'; 
-      maleChip.classList.add('active'); 
-      femaleChip.classList.remove('active'); 
-      // Default male pitch (lowered to sound like a man)
-      pitchRange.value = 0.7; 
-      pitchValue.textContent = '0.70';
-    });
+    // Expanded male & female voice patterns across Windows/Edge, Android/Google, macOS/iOS
+    const MALE_PATTERNS = [
+      /\bmale\b/, /\bman\b/, /\bboy\b/, /पुरुष/,
+      /madhur/, /hemant/, /neel/, /prabhat/, /rishi/, /ravi/, /niranjan/, /gurpreet/,
+      /david/, /mark/, /george/, /daniel/, /alex/, /fred/, /guy/, /ryan/, /eric/,
+      /christopher/, /roger/, /steffan/, /andrew/, /brian/, /liam/, /william/,
+      /arthur/, /oliver/, /aaron/, /james/, /sean/, /martin/, /thomas/,
+      // Known Android/Google TTS male engine codes
+      /hi-in-x-hid/, /hi-in-x-hie/, /en-in-x-end/, /en-in-x-ene/,
+      /pa-in-x-pad/, /pa-in-x-pag/, /gu-in-x-gud/, /gu-in-x-gue/,
+      /en-us-x-iom/, /en-us-x-iob/, /en-us-x-sfg/, /en-gb-x-gbb/, /en-gb-x-gbd/
+    ];
 
-    // Voice Loading
-    function loadVoices() { voices = speechSynthesis.getVoices(); if (voices.length === 0) setTimeout(loadVoices, 200); }
-    loadVoices();
-    if (speechSynthesis.onvoiceschanged !== undefined) speechSynthesis.onvoiceschanged = loadVoices;
+    const FEMALE_PATTERNS = [
+      /\bfemale\b/, /\bwoman\b/, /\bgirl\b/, /महिला/,
+      /swara/, /kalpana/, /lekha/, /heera/, /priya/, /neerja/, /dhwani/, /vaani/, /veena/, /kiyara/,
+      /zira/, /samantha/, /victoria/, /karen/, /moira/, /tessa/, /aria/, /jenny/,
+      /sonia/, /libby/, /hazel/, /susan/, /catherine/, /kate/, /serena/, /nicky/, /ava/, /allison/,
+      // Known Android/Google TTS female engine codes
+      /hi-in-x-hia/, /hi-in-x-hic/, /hi-in-x-cfn/, /en-in-x-ena/, /en-in-x-enc/,
+      /pa-in-x-paa/, /pa-in-x-pac/, /gu-in-x-gua/, /gu-in-x-guc/,
+      /en-us-x-iog/, /en-us-x-tpf/, /en-gb-x-gba/, /en-gb-x-gbc/
+    ];
 
-    // Smart Voice Selection
-    function getSelectedVoice(langCode) {
-      if (!voices.length) return null;
-      const baseLang = langCode.split('-')[0].toLowerCase();
-      
-      let matchedVoices = voices.filter(v => v.lang.toLowerCase().includes(baseLang));
-      if (matchedVoices.length === 0) matchedVoices = voices;
+    const SAMPLES = {
+      'hi-IN': 'नमस्ते! वाक्‌स्पीच में आपका स्वागत है। अब आप आसानी से पुरुष और महिला आवाज़ बदल सकते हैं और अपने डिवाइस की सभी आवाज़ों को सुन सकते हैं।',
+      'en-IN': 'Hello! Welcome to VakSpeech. You can now switch smoothly between male and female voices and pick any installed voice on your device.',
+      'en-US': 'Hello! Welcome to VakSpeech. You can now switch smoothly between male and female voices and adjust pitch, speed, and style.',
+      'en-GB': 'Hello! Welcome to VakSpeech. Switch effortlessly between male and female voices with clear playback controls.',
+      'pa-IN': 'ਸਤ ਸ੍ਰੀ ਅਕਾਲ! ਵਾਕ-ਸਪੀਚ ਵਿੱਚ ਤੁਹਾਡਾ ਸੁਆਗਤ ਹੈ। ਹੁਣ ਤੁਸੀਂ ਆਸਾਨੀ ਨਾਲ ਮਰਦ ਅਤੇ ਔਰਤ ਦੀ ਆਵਾਜ਼ ਬਦਲ ਸਕਦੇ ਹੋ।',
+      'gu-IN': 'નમસ્તે! વાક્‌સ્પીચમાં તમારું સ્વાગત છે. હવે તમે સરળતાથી પુરુષ અને સ્ત્રીનો અવાજ બદલી શકો છો.'
+    };
 
-      const femaleHints = ['female', 'woman', 'zira', 'heera', 'swara', 'kalpana', 'priya'];
-      const maleHints = ['male', 'man', 'ravi', 'hemant', 'david', 'mark'];
+    const TEST_PHRASES = {
+      'hi': 'नमस्ते, यह चुनी हुई आवाज़ का परीक्षण है।',
+      'en': 'Hello, this is a quick test of the selected voice.',
+      'pa': 'ਸਤ ਸ੍ਰੀ ਅਕਾਲ, ਇਹ ਚੁਣੀ ਹੋਈ ਆਵਾਜ਼ ਦਾ ਟੈਸਟ ਹੈ।',
+      'gu': 'નમસ્તે, આ પસંદ કરેલા અવાજનું પરીક્ષણ છે.'
+    };
 
-      // Look for exact gender match first
-      let bestVoice = matchedVoices.find(v => {
-        const name = v.name.toLowerCase();
-        const isFemale = femaleHints.some(h => name.includes(h)) || name.includes('female');
-        const isMale = maleHints.some(h => name.includes(h)) || name.includes('male');
-        return currentGender === 'female' ? isFemale : isMale;
-      });
+    let currentGender = 'male';
+    let allVoices = [];
+    let selectedVoiceURI = '';
+    let isManuallySelectedVoice = false;
+    let voiceLoadAttempts = 0;
 
-      // Fallback: Return first matched voice (pitch will handle the gender adjustment)
-      return bestVoice || matchedVoices[0];
+    // Playback queue state (prevents Chrome 15s cutoff and allows instant voice switching)
+    let speechQueue = [];
+    let currentChunkIndex = 0;
+    let isSpeaking = false;
+    let isPaused = false;
+    let playbackSessionId = 0;
+
+    function detectVoiceGender(voice) {
+      const text = `${voice.name} ${voice.voiceURI}`.toLowerCase();
+      if (MALE_PATTERNS.some(rx => rx.test(text))) return 'male';
+      if (FEMALE_PATTERNS.some(rx => rx.test(text))) return 'female';
+      return 'unknown';
     }
 
-    // Apply Style logic for Native Speech
-    function applyStyle(utterance) {
+    function setMessage(msg, type = '') {
+      errorMsg.textContent = msg;
+      errorMsg.className = 'message-box' + (type ? ' ' + type : '');
+    }
+
+    function setStatus(text, state = 'idle') {
+      statusText.textContent = text;
+      statusDot.className = 'status-dot' + (state === 'speaking' ? ' speaking' : state === 'paused' ? ' paused' : '');
+    }
+
+    function updateCounts() {
+      const val = textInput.value.trim();
+      const chars = textInput.value.length;
+      const words = val ? val.split(/\s+/).length : 0;
+      charCount.textContent = `${chars} अक्षर · ${words} शब्द`;
+    }
+
+    function savePrefs() {
+      try {
+        localStorage.setItem('vakspeech_prefs', JSON.stringify({
+          lang: languageSelect.value,
+          gender: currentGender,
+          style: styleSelect.value,
+          pitch: pitchRange.value,
+          rate: rateRange.value
+        }));
+      } catch (_) {}
+    }
+
+    function loadPrefs() {
+      try {
+        const raw = localStorage.getItem('vakspeech_prefs');
+        if (!raw) return;
+        const p = JSON.parse(raw);
+        if (p.lang && [...languageSelect.options].some(o => o.value === p.lang)) {
+          languageSelect.value = p.lang;
+        }
+        if (p.gender === 'male' || p.gender === 'female') {
+          currentGender = p.gender;
+        }
+        if (p.style && [...styleSelect.options].some(o => o.value === p.style)) {
+          styleSelect.value = p.style;
+        }
+        if (p.pitch) {
+          pitchRange.value = p.pitch;
+          pitchValue.textContent = parseFloat(p.pitch).toFixed(2);
+        }
+        if (p.rate) {
+          rateRange.value = p.rate;
+          rateValue.textContent = parseFloat(p.rate).toFixed(2);
+        }
+      } catch (_) {}
+      updateGenderChipsUI();
+    }
+
+    function updateGenderChipsUI() {
+      const isMale = currentGender === 'male';
+      maleChip.classList.toggle('active', isMale);
+      maleChip.setAttribute('aria-pressed', String(isMale));
+      femaleChip.classList.toggle('active', !isMale);
+      femaleChip.setAttribute('aria-pressed', String(!isMale));
+    }
+
+    function getMatchingVoices(langCode) {
+      const exact = langCode.toLowerCase();
+      const base = exact.split('-')[0];
+      const exactMatches = allVoices.filter(v => v.lang.toLowerCase() === exact);
+      const baseMatches = allVoices.filter(v => {
+        const l = v.lang.toLowerCase();
+        return l !== exact && (l === base || l.startsWith(base + '-') || l.startsWith(base + '_'));
+      });
+      return [...exactMatches, ...baseMatches];
+    }
+
+    function pickBestVoice(langCode, gender) {
+      const langVoices = getMatchingVoices(langCode);
+      if (langVoices.length === 0) return { voice: null, isNativeGenderMatch: false, poolCount: 0 };
+
+      // 1. Exact gender match in this language (prefer natural/online neural or clear named voices, then local)
+      const genderMatches = langVoices.filter(v => detectVoiceGender(v) === gender);
+      if (genderMatches.length > 0) {
+        return { voice: genderMatches[0], isNativeGenderMatch: true, poolCount: langVoices.length };
+      }
+
+      // 2. If requesting male and no labeled male voice exists in this language,
+      // prefer a localService voice because browser cloud voices often ignore pitch lowering!
+      if (gender === 'male') {
+        const localUnknown = langVoices.find(v => v.localService && detectVoiceGender(v) !== 'female');
+        if (localUnknown) return { voice: localUnknown, isNativeGenderMatch: false, poolCount: langVoices.length };
+        const anyLocal = langVoices.find(v => v.localService);
+        if (anyLocal) return { voice: anyLocal, isNativeGenderMatch: false, poolCount: langVoices.length };
+      }
+
+      // 3. Fallback to first matching voice in this language
+      return { voice: langVoices[0], isNativeGenderMatch: false, poolCount: langVoices.length };
+    }
+
+    function formatVoiceLabel(voice) {
+      const g = detectVoiceGender(voice);
+      const gTag = g === 'male' ? '♂ पुरुष' : g === 'female' ? '♀ महिला' : '• सामान्य';
+      const locTag = voice.localService ? 'ऑफ़लाइन' : 'ऑनलाइन';
+      return `${voice.name} [${gTag} · ${voice.lang} · ${locTag}]`;
+    }
+
+    function populateVoiceDropdown() {
+      const langCode = languageSelect.value;
+      const langVoices = getMatchingVoices(langCode);
+      const listToShow = showAllVoices.checked ? allVoices : (langVoices.length ? langVoices : allVoices);
+
+      voiceSelect.innerHTML = '';
+
+      if (allVoices.length === 0) {
+        const opt = document.createElement('option');
+        opt.value = '';
+        opt.textContent = 'ब्राउज़र में कोई वॉइस नहीं मिली';
+        voiceSelect.appendChild(opt);
+        voiceNote.className = 'voice-note warn';
+        voiceNote.textContent = 'आपके ब्राउज़र/डिवाइस से वॉइस लिस्ट नहीं मिल पाई। कृपया Chrome या Edge में खोलें।';
+        return;
+      }
+
+      // Sort: exact language first, then matching gender first
+      const sorted = [...listToShow].sort((a, b) => {
+        const aExact = a.lang.toLowerCase() === langCode.toLowerCase() ? 0 : 1;
+        const bExact = b.lang.toLowerCase() === langCode.toLowerCase() ? 0 : 1;
+        if (aExact !== bExact) return aExact - bExact;
+        const aGender = detectVoiceGender(a) === currentGender ? 0 : 1;
+        const bGender = detectVoiceGender(b) === currentGender ? 0 : 1;
+        if (aGender !== bGender) return aGender - bGender;
+        return a.name.localeCompare(b.name);
+      });
+
+      sorted.forEach(voice => {
+        const opt = document.createElement('option');
+        opt.value = voice.voiceURI;
+        opt.textContent = formatVoiceLabel(voice);
+        voiceSelect.appendChild(opt);
+      });
+
+      // Keep user's manual selection if still present; otherwise auto-pick best voice
+      if (isManuallySelectedVoice && sorted.some(v => v.voiceURI === selectedVoiceURI)) {
+        voiceSelect.value = selectedVoiceURI;
+      } else {
+        const best = pickBestVoice(langCode, currentGender);
+        if (best.voice && sorted.some(v => v.voiceURI === best.voice.voiceURI)) {
+          selectedVoiceURI = best.voice.voiceURI;
+          voiceSelect.value = selectedVoiceURI;
+        } else if (sorted.length > 0) {
+          selectedVoiceURI = sorted[0].voiceURI;
+          voiceSelect.value = selectedVoiceURI;
+        }
+      }
+
+      updateVoiceNote();
+    }
+
+    function getActiveVoice() {
+      if (!allVoices.length) return null;
+      return allVoices.find(v => v.voiceURI === voiceSelect.value) || null;
+    }
+
+    function updateVoiceNote() {
+      const voice = getActiveVoice();
+      const langCode = languageSelect.value;
+      const langVoices = getMatchingVoices(langCode);
+
+      if (!voice) {
+        voiceNote.className = 'voice-note warn';
+        voiceNote.textContent = 'कोई आवाज़ उपलब्ध नहीं है।';
+        return;
+      }
+
+      const detected = detectVoiceGender(voice);
+      const maleCount = langVoices.filter(v => detectVoiceGender(v) === 'male').length;
+
+      if (langVoices.length === 0) {
+        voiceNote.className = 'voice-note warn';
+        voiceNote.textContent = `आपके डिवाइस में इस भाषा (${langCode}) की वॉइस इंस्टॉल नहीं है, इसलिए "${voice.name}" चुनी गई है।`;
+      } else if (currentGender === 'male' && detected !== 'male') {
+        voiceNote.className = 'voice-note warn';
+        if (!voice.localService) {
+          voiceNote.textContent = `इस भाषा में अलग पुरुष वॉइस नहीं मिली (${langVoices.length} वॉइस उपलब्ध)। ऑनलाइन वॉइस पिच कम न करे तो "सभी आवाज़ें" टिक कर दूसरी पुरुष वॉइस चुनें या Edge ब्राउज़र (Madhur / Prabhat) उपयोग करें।`;
+        } else {
+          voiceNote.textContent = `इस भाषा में अलग पुरुष वॉइस नहीं मिली — "${voice.name}" की पिच कम करके पुरुष आवाज़ बनाई जा रही है।`;
+        }
+      } else if (currentGender === 'male' && detected === 'male') {
+        voiceNote.className = 'voice-note';
+        voiceNote.textContent = `सक्रिय पुरुष आवाज़: ${voice.name} (${maleCount} पुरुष वॉइस मिलीं)।`;
+      } else {
+        voiceNote.className = 'voice-note';
+        voiceNote.textContent = `सक्रिय आवाज़: ${voice.name} (${langVoices.length} वॉइस इस भाषा में उपलब्ध)।`;
+      }
+    }
+
+    function computeEffectiveParams(voice) {
       let pitch = parseFloat(pitchRange.value);
       let rate = parseFloat(rateRange.value);
       const style = styleSelect.value;
 
-      // Style adjustments
-      if (style === 'news') { pitch *= 0.9; rate *= 1.05; } // Deep and clear
-      else if (style === 'bolchal') { pitch *= 1.1; rate *= 0.95; } // High and casual
-      else if (style === 'kadak') { pitch *= 0.8; rate *= 0.9; } // Very deep and slow
-      else if (style === 'sweet') { pitch *= 1.2; rate *= 1.1; } // Very high and fast
-
-      // Gender force adjustment if no male voice is found (Hack for mobile)
-      const baseLang = languageSelect.value.split('-')[0].toLowerCase();
-      const hasMaleVoice = voices.some(v => v.lang.toLowerCase().includes(baseLang) && v.name.toLowerCase().includes('male'));
-      
-      if (currentGender === 'male' && !hasMaleVoice) {
-        pitch *= 0.5; // Force pitch down heavily to sound like a man
+      if (style === 'news') {
+        pitch *= 0.94;
+        rate *= 1.06;
+      } else if (style === 'bolchal') {
+        pitch *= 1.05;
+        rate *= 0.96;
+      } else if (style === 'kadak') {
+        pitch *= 0.85;
+        rate *= 0.92;
+      } else if (style === 'sweet') {
+        pitch *= 1.12;
+        rate *= 1.04;
       }
 
-      utterance.pitch = Math.max(0.5, Math.min(2.0, pitch));
-      utterance.rate = Math.max(0.5, Math.min(2.0, rate));
+      // Apply realistic male pitch shift ONLY when user wants male AND the active voice is NOT already male
+      const activeGender = voice ? detectVoiceGender(voice) : 'unknown';
+      if (currentGender === 'male' && activeGender !== 'male') {
+        pitch *= 0.72;
+      } else if (currentGender === 'female' && activeGender === 'male') {
+        pitch *= 1.25;
+      }
+
+      return {
+        pitch: Math.max(0.5, Math.min(2.0, Number(pitch.toFixed(2)))),
+        rate: Math.max(0.5, Math.min(2.0, Number(rate.toFixed(2))))
+      };
     }
 
-    // --- SPEAK FUNCTION ---
-    speakBtn.addEventListener('click', () => {
-      const text = textInput.value.trim();
-      if (!text) { errorMsg.textContent = '⚠️ कृपया टेक्स्ट लिखें।'; return; }
-      errorMsg.textContent = '';
-      speechSynthesis.cancel();
+    function loadVoices() {
+      if (!synth) return;
+      const list = synth.getVoices();
+      if (list && list.length > 0) {
+        allVoices = list;
+        populateVoiceDropdown();
+      } else if (voiceLoadAttempts < 20) {
+        voiceLoadAttempts++;
+        setTimeout(loadVoices, 200);
+      } else {
+        populateVoiceDropdown();
+      }
+    }
 
-      setTimeout(() => {
-        const utterance = new SpeechSynthesisUtterance(text);
+    if (synth) {
+      loadVoices();
+      if (typeof synth.onvoiceschanged !== 'undefined') {
+        synth.onvoiceschanged = () => {
+          allVoices = synth.getVoices();
+          populateVoiceDropdown();
+        };
+      }
+    } else {
+      setMessage('⚠️ आपका ब्राउज़र टेक्स्ट-टू-स्पीच सपोर्ट नहीं करता।', 'error');
+    }
+
+    // Sentence chunking supporting English, Hindi (।), Punjabi (।), Gujarati (।) and line breaks
+    function splitTextIntoChunks(text, maxLen = 180) {
+      const cleaned = text.replace(/\r\n/g, '\n').trim();
+      if (!cleaned) return [];
+
+      const rawSegments = cleaned.match(/[^.!?\n।|]+[.!?\n।|]*/g) || [cleaned];
+      const chunks = [];
+      let current = '';
+
+      for (const seg of rawSegments) {
+        const piece = seg.trim();
+        if (!piece) continue;
+
+        if ((current + ' ' + piece).trim().length <= maxLen) {
+          current = (current ? current + ' ' : '') + piece;
+        } else {
+          if (current) {
+            chunks.push(current);
+            current = '';
+          }
+          if (piece.length > maxLen) {
+            const words = piece.split(/\s+/);
+            let wordBuf = '';
+            for (const w of words) {
+              if ((wordBuf + ' ' + w).trim().length <= maxLen) {
+                wordBuf = (wordBuf ? wordBuf + ' ' : '') + w;
+              } else {
+                if (wordBuf) chunks.push(wordBuf);
+                wordBuf = w;
+              }
+            }
+            if (wordBuf) current = wordBuf;
+          } else {
+            current = piece;
+          }
+        }
+      }
+      if (current) chunks.push(current);
+      return chunks;
+    }
+
+    function resetPlaybackUI() {
+      isSpeaking = false;
+      isPaused = false;
+      speakBtn.innerHTML = '<span>🔊</span> सुनें';
+      pauseBtn.disabled = true;
+      pauseBtn.innerHTML = '<span>⏸️</span> रोकें';
+      progressBarWrap.classList.remove('visible');
+      progressBarFill.style.width = '0%';
+      chunkProgress.textContent = '';
+      setStatus('तैयार है', 'idle');
+    }
+
+    function stopSpeech() {
+      playbackSessionId++;
+      if (synth) synth.cancel();
+      speechQueue = [];
+      currentChunkIndex = 0;
+      resetPlaybackUI();
+    }
+
+    function speakNextChunk(sessionId) {
+      if (sessionId !== playbackSessionId) return;
+
+      if (currentChunkIndex >= speechQueue.length) {
+        resetPlaybackUI();
+        setMessage('✅ पढ़ना पूरा हो गया।', 'success');
+        return;
+      }
+
+      const chunkText = speechQueue[currentChunkIndex];
+      const utterance = new SpeechSynthesisUtterance(chunkText);
+      const voice = getActiveVoice();
+
+      if (voice) {
+        utterance.voice = voice;
+        utterance.lang = voice.lang || languageSelect.value;
+      } else {
         utterance.lang = languageSelect.value;
-        const voice = getSelectedVoice(utterance.lang);
-        if (voice) utterance.voice = voice;
-        applyStyle(utterance);
+      }
 
-        utterance.onstart = () => speakBtn.disabled = true;
-        utterance.onend = () => speakBtn.disabled = false;
-        utterance.onerror = () => speakBtn.disabled = false;
+      const { pitch, rate } = computeEffectiveParams(voice);
+      utterance.pitch = pitch;
+      utterance.rate = rate;
 
-        speechSynthesis.speak(utterance);
-      }, 100);
+      const pct = Math.round(((currentChunkIndex + 1) / speechQueue.length) * 100);
+      progressBarWrap.classList.add('visible');
+      progressBarFill.style.width = pct + '%';
+      chunkProgress.textContent = `भाग ${currentChunkIndex + 1} / ${speechQueue.length}`;
+
+      utterance.onstart = () => {
+        if (sessionId !== playbackSessionId) return;
+        isSpeaking = true;
+        isPaused = false;
+        setStatus(`बोल रहा है (${currentChunkIndex + 1}/${speechQueue.length})`, 'speaking');
+      };
+
+      utterance.onend = () => {
+        if (sessionId !== playbackSessionId) return;
+        currentChunkIndex++;
+        speakNextChunk(sessionId);
+      };
+
+      utterance.onerror = (e) => {
+        if (sessionId !== playbackSessionId) return;
+        if (e.error === 'interrupted' || e.error === 'canceled') return;
+        resetPlaybackUI();
+        setMessage('⚠️ आवाज़ चलाने में त्रुटि आई। कृपया दूसरी आवाज़ चुनकर फिर प्रयास करें।', 'error');
+      };
+
+      synth.speak(utterance);
+    }
+
+    function startSpeaking(customText = null, startIndex = 0) {
+      if (!synth) {
+        setMessage('⚠️ आपका ब्राउज़र टेक्स्ट-टू-स्पीच सपोर्ट नहीं करता।', 'error');
+        return;
+      }
+      const text = (customText !== null ? customText : textInput.value).trim();
+      if (!text) {
+        setMessage('⚠️ कृपया पहले कुछ टेक्स्ट लिखें।', 'error');
+        return;
+      }
+
+      setMessage('');
+      playbackSessionId++;
+      const mySession = playbackSessionId;
+      synth.cancel();
+
+      speechQueue = splitTextIntoChunks(text, 190);
+      currentChunkIndex = Math.min(startIndex, Math.max(0, speechQueue.length - 1));
+      isSpeaking = true;
+      isPaused = false;
+
+      speakBtn.innerHTML = '<span>🔄</span> फिर सुनें';
+      pauseBtn.disabled = false;
+      pauseBtn.innerHTML = '<span>⏸️</span> रोकें';
+
+      // Short delay after cancel() prevents Chrome/Android speech drop bug
+      setTimeout(() => {
+        if (mySession === playbackSessionId) {
+          speakNextChunk(mySession);
+        }
+      }, 80);
+    }
+
+    // If user switches voice/gender/style while playing, smoothly resume current chunk with new voice
+    function restartIfPlaying() {
+      if (isSpeaking && !isPaused) {
+        const resumeIdx = currentChunkIndex;
+        startSpeaking(null, resumeIdx);
+      }
+    }
+
+    // --- Event Listeners ---
+    textInput.addEventListener('input', updateCounts);
+
+    pitchRange.addEventListener('input', () => {
+      pitchValue.textContent = parseFloat(pitchRange.value).toFixed(2);
+      savePrefs();
     });
 
-    stopBtn.addEventListener('click', () => { speechSynthesis.cancel(); speakBtn.disabled = false; });
+    rateRange.addEventListener('input', () => {
+      rateValue.textContent = parseFloat(rateRange.value).toFixed(2);
+      savePrefs();
+    });
 
-    // --- SMART DOWNLOAD FUNCTION (Chunking & Merging with URL Pitch/Rate Hack) ---
+    pitchRange.addEventListener('change', restartIfPlaying);
+    rateRange.addEventListener('change', restartIfPlaying);
+
+    languageSelect.addEventListener('change', () => {
+      isManuallySelectedVoice = false;
+      populateVoiceDropdown();
+      savePrefs();
+      restartIfPlaying();
+    });
+
+    showAllVoices.addEventListener('change', () => {
+      populateVoiceDropdown();
+    });
+
+    voiceSelect.addEventListener('change', () => {
+      selectedVoiceURI = voiceSelect.value;
+      isManuallySelectedVoice = true;
+      updateVoiceNote();
+      restartIfPlaying();
+    });
+
+    styleSelect.addEventListener('change', () => {
+      savePrefs();
+      restartIfPlaying();
+    });
+
+    femaleChip.addEventListener('click', () => {
+      currentGender = 'female';
+      isManuallySelectedVoice = false;
+      updateGenderChipsUI();
+      populateVoiceDropdown();
+      savePrefs();
+      restartIfPlaying();
+    });
+
+    maleChip.addEventListener('click', () => {
+      currentGender = 'male';
+      isManuallySelectedVoice = false;
+      updateGenderChipsUI();
+      populateVoiceDropdown();
+      savePrefs();
+      restartIfPlaying();
+    });
+
+    testVoiceBtn.addEventListener('click', () => {
+      const base = languageSelect.value.split('-')[0];
+      const phrase = TEST_PHRASES[base] || TEST_PHRASES.en;
+      startSpeaking(phrase, 0);
+    });
+
+    speakBtn.addEventListener('click', () => startSpeaking(null, 0));
+
+    pauseBtn.addEventListener('click', () => {
+      if (!synth || !isSpeaking) return;
+      if (!isPaused) {
+        synth.pause();
+        isPaused = true;
+        pauseBtn.innerHTML = '<span>▶️</span> जारी रखें';
+        setStatus('रुका हुआ है', 'paused');
+      } else {
+        synth.resume();
+        isPaused = false;
+        pauseBtn.innerHTML = '<span>⏸️</span> रोकें';
+        setStatus(`बोल रहा है (${currentChunkIndex + 1}/${speechQueue.length})`, 'speaking');
+      }
+    });
+
+    stopBtn.addEventListener('click', () => {
+      stopSpeech();
+      setMessage('');
+    });
+
+    document.querySelectorAll('.sample-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const lang = btn.dataset.lang;
+        languageSelect.value = lang;
+        textInput.value = SAMPLES[lang] || SAMPLES['hi-IN'];
+        isManuallySelectedVoice = false;
+        updateCounts();
+        populateVoiceDropdown();
+        savePrefs();
+        setMessage('');
+      });
+    });
+
+    pasteBtn.addEventListener('click', async () => {
+      try {
+        const text = await navigator.clipboard.readText();
+        if (text) {
+          textInput.value = text;
+          updateCounts();
+          setMessage('✅ टेक्स्ट पेस्ट हो गया।', 'success');
+        } else {
+          setMessage('⚠️ क्लिपबोर्ड खाली है।', 'warn');
+        }
+      } catch (_) {
+        textInput.focus();
+        setMessage('⚠️ ब्राउज़र ने ऑटो-पेस्ट रोका है — कृपया बॉक्स में Ctrl+V / लॉन्ग-प्रेस करके पेस्ट करें।', 'warn');
+      }
+    });
+
+    clearBtn.addEventListener('click', () => {
+      stopSpeech();
+      textInput.value = '';
+      updateCounts();
+      setMessage('');
+    });
+
+    fileInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        textInput.value = ev.target.result || '';
+        updateCounts();
+        setMessage(`✅ "${file.name}" लोड हो गई।`, 'success');
+      };
+      reader.readAsText(file);
+      fileInput.value = '';
+    });
+
+    // --- MP3 Download (Preserved with Devanagari/Gurmukhi/Gujarati chunking) ---
     downloadBtn.addEventListener('click', async () => {
       const fullText = textInput.value.trim();
-      if (!fullText) { errorMsg.textContent = '⚠️ कृपया टेक्स्ट लिखें।'; return; }
+      if (!fullText) {
+        setMessage('⚠️ कृपया पहले टेक्स्ट लिखें।', 'error');
+        return;
+      }
 
-      errorMsg.style.color = '#b7c3e6';
-      errorMsg.textContent = '⏳ ऑडियो तैयार हो रहा है... (लंबे टेक्स्ट में समय लग सकता है)';
+      setMessage('⏳ ऑडियो तैयार हो रहा है... (लंबे टेक्स्ट में थोड़ा समय लग सकता है)');
       downloadBtn.disabled = true;
       downloadBtn.innerHTML = '<span>⏳</span> प्रोसेसिंग...';
 
       const lang = languageSelect.value.split('-')[0];
-      const MAX_CHUNK_SIZE = 190;
-
-      // Calculate speed based on Rate slider
       let speed = parseFloat(rateRange.value);
       if (styleSelect.value === 'news') speed *= 1.05;
       else if (styleSelect.value === 'bolchal') speed *= 0.95;
       else if (styleSelect.value === 'kadak') speed *= 0.9;
       else if (styleSelect.value === 'sweet') speed *= 1.1;
-      
-      // Google TTS supports speed from 0.24 to 1.0. We will use 'ttsspeed'
-      // Since >1.0 is not supported by the free URL, we cap it at 1.0
-      let ttsspeed = Math.min(1.0, speed);
+      const ttsspeed = Math.max(0.24, Math.min(1.0, speed));
 
-      function splitText(text, maxLen) {
-        let chunks = [];
-        let currentChunk = '';
-        const sentences = text.match(/[^.!?]+[.!?]+|[^.!?]+/g) || [text];
-
-        for (let sentence of sentences) {
-          if ((currentChunk + sentence).length <= maxLen) {
-            currentChunk += sentence;
-          } else {
-            if (currentChunk) { chunks.push(currentChunk.trim()); currentChunk = ''; }
-            if (sentence.length > maxLen) {
-              const words = sentence.split(' ');
-              let wordChunk = '';
-              for (let word of words) {
-                if ((wordChunk + ' ' + word).length <= maxLen) {
-                  wordChunk += (wordChunk ? ' ' : '') + word;
-                } else {
-                  if (wordChunk) chunks.push(wordChunk.trim());
-                  wordChunk = word;
-                }
-              }
-              if (wordChunk) currentChunk = wordChunk + ' ';
-            } else {
-              currentChunk = sentence;
-            }
-          }
-        }
-        if (currentChunk) chunks.push(currentChunk.trim());
-        return chunks;
-      }
-
-      const chunks = splitText(fullText, MAX_CHUNK_SIZE);
+      const chunks = splitTextIntoChunks(fullText, 185);
 
       try {
         const audioBuffers = [];
         for (let i = 0; i < chunks.length; i++) {
-          errorMsg.textContent = `⏳ हिस्सा ${i + 1} / ${chunks.length} डाउनलोड हो रहा है...`;
-          
-          // We use the 'ttsspeed' parameter in the Google API URL to control speed in download
+          setMessage(`⏳ हिस्सा ${i + 1} / ${chunks.length} डाउनलोड हो रहा है...`);
           const url = `https://translate.google.com/translate_tts?ie=UTF-8&q=${encodeURIComponent(chunks[i])}&tl=${lang}&client=tw-ob&ttsspeed=${ttsspeed}`;
-          
           const response = await fetch(url);
           if (!response.ok) throw new Error('Network error');
-          const arrayBuffer = await response.arrayBuffer();
-          audioBuffers.push(arrayBuffer);
-          
-          await new Promise(r => setTimeout(r, 300)); 
+          audioBuffers.push(await response.arrayBuffer());
+          await new Promise(r => setTimeout(r, 280));
         }
 
-        errorMsg.textContent = '⏳ ऑडियो जोड़ा जा रहा है...';
-        
-        let totalLength = 0;
-        audioBuffers.forEach(buffer => totalLength += buffer.byteLength);
-
+        setMessage('⏳ ऑडियो जोड़ा जा रहा है...');
+        const totalLength = audioBuffers.reduce((sum, b) => sum + b.byteLength, 0);
         const combinedBuffer = new Uint8Array(totalLength);
         let offset = 0;
-        
-        audioBuffers.forEach(buffer => {
+        for (const buffer of audioBuffers) {
           combinedBuffer.set(new Uint8Array(buffer), offset);
           offset += buffer.byteLength;
-        });
+        }
 
         const finalBlob = new Blob([combinedBuffer], { type: 'audio/mp3' });
         const audioUrl = URL.createObjectURL(finalBlob);
-
         const a = document.createElement('a');
         a.href = audioUrl;
-        // Filename includes gender and style so you know what you downloaded
         a.download = `VakSpeech_${currentGender}_${styleSelect.value}_${Date.now()}.mp3`;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
-
         setTimeout(() => URL.revokeObjectURL(audioUrl), 1000);
 
-        errorMsg.style.color = '#20c997';
-        errorMsg.textContent = '✅ पूरी आवाज़ सफलतापूर्वक डाउनलोड हो गई!';
-
-      } catch (error) {
-        console.error(error);
-        errorMsg.style.color = '#ff7b9c';
-        errorMsg.textContent = '❌ डाउनलोड विफल। इंटरनेट चेक करें।';
+        setMessage('✅ पूरी आवाज़ सफलतापूर्वक डाउनलोड हो गई!', 'success');
+      } catch (_) {
+        setMessage('⚠️ इस ब्राउज़र में सीधा MP3 डाउनलोड ब्लॉक है (और ऑनलाइन TTS में केवल डिफ़ॉल्ट महिला आवाज़ होती है)। पुरुष/महिला आवाज़ सुनने के लिए "सुनें" बटन का उपयोग करें।', 'warn');
       } finally {
         downloadBtn.disabled = false;
         downloadBtn.innerHTML = '<span>⬇️</span> MP3 डाउनलोड';
       }
     });
 
-    // Utilities
-    pasteBtn.addEventListener('click', async () => {
-      try { const text = await navigator.clipboard.readText(); if (text) { textInput.value = text; errorMsg.textContent = ''; } } 
-      catch (err) { errorMsg.textContent = '⚠️ पेस्ट नहीं हो पाया।'; }
-    });
-    clearBtn.addEventListener('click', () => { textInput.value = ''; errorMsg.textContent = ''; });
-    fileInput.addEventListener('change', (e) => {
-      const file = e.target.files[0]; if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => { textInput.value = ev.target.result; errorMsg.textContent = ''; };
-      reader.readAsText(file); fileInput.value = '';
-    });
+    // Init
+    loadPrefs();
+    updateCounts();
   </script>
 </body>
 </html>
+```
