@@ -585,6 +585,107 @@
       transform: none;
     }
 
+    .guide-link-btn {
+      background: rgba(74, 108, 247, 0.14);
+      border: 1px solid rgba(74, 108, 247, 0.35);
+      color: #c7d6ff;
+      border-radius: 12px;
+      padding: 7px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: 0.18s;
+      width: 100%;
+    }
+
+    .guide-link-btn:hover {
+      background: rgba(74, 108, 247, 0.28);
+      color: #ffffff;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 18, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      max-width: 560px;
+      width: 100%;
+      background: #13192b;
+      border: 1px solid #314069;
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .modal-header h2 {
+      font-size: 1.15rem;
+      color: #ffffff;
+    }
+
+    .modal-close {
+      background: #232c45;
+      border: 1px solid #38466d;
+      color: #dbe6ff;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-close:hover {
+      background: #334066;
+      color: #ffffff;
+    }
+
+    .guide-item {
+      background: #0d1220;
+      border: 1px solid #26314d;
+      border-radius: 16px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: #cfd9f5;
+    }
+
+    .guide-item strong {
+      color: #93b4ff;
+      display: block;
+      margin-bottom: 4px;
+    }
+
     @media (max-width: 860px) {
       .app-container {
         padding: 20px 18px;
@@ -623,16 +724,16 @@
     </div>
 
     <div class="subhead">
-      हिंदी · English · ਪੰਜਾਬੀ · ગુજરાતી — स्पष्ट पुरुष/महिला आवाज़ चयन, लाइव वॉइस लिस्ट और स्मूथ प्लेबैक
+      हिंदी · English · ਪੰਜਾਬੀ · ગુજરાતી — असीमित शब्दों का टेक्स्ट, पुरुष/महिला आवाज़ और एक ही MP3 में पूरा डाउनलोड
     </div>
 
     <div class="two-col">
       <!-- Left: Text Input & Tools -->
       <div class="input-area">
         <div class="textarea-wrap">
-          <textarea id="textInput" placeholder="यहाँ टेक्स्ट लिखें या पेस्ट करें...">नमस्ते! वाक्‌स्पीच में आपका स्वागत है। अब आप आसानी से पुरुष और महिला आवाज़ बदल सकते हैं और अपने डिवाइस की सभी आवाज़ों को सुन सकते हैं।</textarea>
+          <textarea id="textInput" placeholder="यहाँ कितना भी लंबा टेक्स्ट लिखें या पेस्ट करें (शब्दों की कोई सीमा नहीं)...">नमस्ते! वाक्‌स्पीच में आपका स्वागत है। अब आप आसानी से पुरुष और महिला आवाज़ बदल सकते हैं और अपने डिवाइस की सभी आवाज़ों को सुन सकते हैं।</textarea>
           <div class="text-meta">
-            <span id="charCount">0 अक्षर · 0 शब्द</span>
+            <span id="charCount">असीमित टेक्स्ट · 0 अक्षर · 0 शब्द · ~0 सेकंड</span>
             <span id="chunkProgress"></span>
           </div>
         </div>
@@ -664,12 +765,12 @@
         <div class="control-group">
           <label for="languageSelect"><span>🌐</span> भाषा / Language</label>
           <select id="languageSelect">
-            <option value="hi-IN" selected>हिंदी (Hindi - India)</option>
-            <option value="en-IN">English (India)</option>
+            <option value="hi-IN" selected>हिंदी (Hindi - भारत)</option>
+            <option value="en-IN">English (भारत - Indian English)</option>
+            <option value="pa-IN">ਪੰਜਾਬੀ (Punjabi - भारत)</option>
+            <option value="gu-IN">ગુજરાતી (Gujarati - भारत)</option>
             <option value="en-US">English (US)</option>
             <option value="en-GB">English (UK)</option>
-            <option value="pa-IN">ਪੰਜਾਬੀ (Punjabi)</option>
-            <option value="gu-IN">ગુજરાતી (Gujarati)</option>
           </select>
         </div>
 
@@ -696,8 +797,14 @@
             <button type="button" class="test-voice-btn" id="testVoiceBtn" title="चुनी हुई आवाज़ का नमूना सुनें">
               <span>▶</span> टेस्ट
             </button>
+            <button type="button" class="test-voice-btn" id="nextVoiceBtn" title="अगली आवाज़ चुनकर तुरंत सुनें">
+              <span>⏭</span> अगली
+            </button>
           </div>
           <div class="voice-note" id="voiceNote">डिवाइस की आवाज़ें खोजी जा रही हैं...</div>
+          <button type="button" class="guide-link-btn" id="maleGuideBtn">
+            <span>💡</span> स्पष्ट भारतीय पुरुष आवाज़ (Madhur / Prabhat / Niranjan) कैसे चालू करें?
+          </button>
         </div>
 
         <div class="control-group">
@@ -735,7 +842,36 @@
           <button type="button" class="stop-btn" id="stopBtn"><span>⏹️</span> बंद</button>
         </div>
 
-        <button type="button" class="download-btn" id="downloadBtn"><span>⬇️</span> MP3 डाउनलोड</button>
+        <div class="action-buttons" style="margin-top: 0;">
+          <button type="button" class="download-btn" id="downloadBtn" style="flex: 1;"><span>⬇️</span> पूरा MP3 डाउनलोड (असीमित शब्द)</button>
+          <button type="button" class="stop-btn" id="cancelDownloadBtn" style="display: none; flex: 0.45;"><span>✖️</span> रद्द</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Indian Male Voice Setup Guide Modal -->
+  <div class="modal-backdrop" id="maleGuideModal" role="dialog" aria-modal="true" aria-labelledby="maleGuideTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="maleGuideTitle">🎙️ स्पष्ट भारतीय पुरुष आवाज़ कैसे चालू करें?</h2>
+        <button type="button" class="modal-close" id="closeGuideBtn" aria-label="बंद करें">✕</button>
+      </div>
+      <div class="guide-item">
+        <strong>1. कंप्यूटर / लैपटॉप (सबसे आसान और स्पष्ट उच्चारण)</strong>
+        इस HTML फ़ाइल को <b>Microsoft Edge</b> ब्राउज़र में खोलें। Edge में भारत की सबसे साफ़ प्राकृतिक पुरुष आवाज़ें मुफ्त मिलती हैं: हिंदी के लिए <b>Microsoft Madhur Online</b>, इंडियन इंग्लिश के लिए <b>Microsoft Prabhat Online</b> और गुजराती के लिए <b>Microsoft Niranjan Online</b>।
+      </div>
+      <div class="guide-item">
+        <strong>2. Android मोबाइल पर (हिंदी, पंजाबी, गुजराती, इंग्लिश)</strong>
+        फ़ोन की <b>Settings → Accessibility / System → Text-to-speech output → Speech Recognition &amp; Synthesis from Google (⚙️) → Install voice data</b> में जाएँ। वहाँ <b>Hindi, Punjabi, Gujarati</b> और <b>English (India)</b> के अंदर <b>Voice II / III / IV</b> (पुरुष आवाज़) डाउनलोड करें और पेज रीलोड करें।
+      </div>
+      <div class="guide-item">
+        <strong>3. iPhone / Mac पर</strong>
+        <b>Settings → Accessibility → Spoken Content → Voices</b> में जाकर हिंदी के लिए <b>Neel</b> और इंडियन इंग्लिश के लिए <b>Rishi</b> डाउनलोड करें।
+      </div>
+      <div class="guide-item">
+        <strong>4. तुरंत जाँचने का तरीका</strong>
+        ऊपर दिए <b>⏭ अगली</b> बटन को दबाकर अपने डिवाइस की सभी आवाज़ें एक-एक करके तुरंत सुनें—कई फ़ोन में पुरुष आवाज़ पर "Male" नहीं लिखा होता, इसलिए अगली आवाज़ सुनकर आसानी से मिल जाती है।
       </div>
     </div>
   </div>
@@ -750,6 +886,10 @@
     const voiceSelect = document.getElementById('voiceSelect');
     const showAllVoices = document.getElementById('showAllVoices');
     const testVoiceBtn = document.getElementById('testVoiceBtn');
+    const nextVoiceBtn = document.getElementById('nextVoiceBtn');
+    const maleGuideBtn = document.getElementById('maleGuideBtn');
+    const maleGuideModal = document.getElementById('maleGuideModal');
+    const closeGuideBtn = document.getElementById('closeGuideBtn');
     const voiceNote = document.getElementById('voiceNote');
     const styleSelect = document.getElementById('styleSelect');
     const pitchRange = document.getElementById('pitchRange');
@@ -760,6 +900,7 @@
     const pauseBtn = document.getElementById('pauseBtn');
     const stopBtn = document.getElementById('stopBtn');
     const downloadBtn = document.getElementById('downloadBtn');
+    const cancelDownloadBtn = document.getElementById('cancelDownloadBtn');
     const pasteBtn = document.getElementById('pasteBtn');
     const clearBtn = document.getElementById('clearBtn');
     const fileInput = document.getElementById('fileInput');
@@ -772,15 +913,21 @@
     const synth = window.speechSynthesis;
 
     // Expanded male & female voice patterns across Windows/Edge, Android/Google, macOS/iOS
+    // Top-priority crystal-clear Indian Male voices
+    const INDIAN_MALE_PRIORITY = [
+      /madhur/, /prabhat/, /niranjan/, /hemant/, /rishi/, /ravi/, /neel/, /gurpreet/,
+      /hi-in-x-hid/, /hi-in-x-hie/, /hi-in-x-hif/,
+      /en-in-x-end/, /en-in-x-ene/, /en-in-x-ahp/,
+      /pa-in-x-pad/, /pa-in-x-pag/, /pa-in-x-pae/,
+      /gu-in-x-gud/, /gu-in-x-gue/
+    ];
+
     const MALE_PATTERNS = [
+      ...INDIAN_MALE_PRIORITY,
       /\bmale\b/, /\bman\b/, /\bboy\b/, /पुरुष/,
-      /madhur/, /hemant/, /neel/, /prabhat/, /rishi/, /ravi/, /niranjan/, /gurpreet/,
       /david/, /mark/, /george/, /daniel/, /alex/, /fred/, /guy/, /ryan/, /eric/,
       /christopher/, /roger/, /steffan/, /andrew/, /brian/, /liam/, /william/,
       /arthur/, /oliver/, /aaron/, /james/, /sean/, /martin/, /thomas/,
-      // Known Android/Google TTS male engine codes
-      /hi-in-x-hid/, /hi-in-x-hie/, /en-in-x-end/, /en-in-x-ene/,
-      /pa-in-x-pad/, /pa-in-x-pag/, /gu-in-x-gud/, /gu-in-x-gue/,
       /en-us-x-iom/, /en-us-x-iob/, /en-us-x-sfg/, /en-gb-x-gbb/, /en-gb-x-gbd/
     ];
 
@@ -823,6 +970,8 @@
     let isSpeaking = false;
     let isPaused = false;
     let playbackSessionId = 0;
+    let chromeKeepAliveTimer = null;
+    let downloadAbortController = null;
 
     function detectVoiceGender(voice) {
       const text = `${voice.name} ${voice.voiceURI}`.toLowerCase();
@@ -845,7 +994,10 @@
       const val = textInput.value.trim();
       const chars = textInput.value.length;
       const words = val ? val.split(/\s+/).length : 0;
-      charCount.textContent = `${chars} अक्षर · ${words} शब्द`;
+      const rate = parseFloat(rateRange.value) || 1.0;
+      const estSec = words ? Math.max(1, Math.round((words / (2.3 * rate)))) : 0;
+      const estText = estSec >= 60 ? `~${Math.floor(estSec / 60)} मि ${estSec % 60} से` : `~${estSec} सेकंड`;
+      charCount.textContent = `असीमित टेक्स्ट · ${chars} अक्षर · ${words} शब्द · ${estText}`;
     }
 
     function savePrefs() {
@@ -905,26 +1057,44 @@
       return [...exactMatches, ...baseMatches];
     }
 
+    function isIndianPriorityMale(voice) {
+      const text = `${voice.name} ${voice.voiceURI}`.toLowerCase();
+      return INDIAN_MALE_PRIORITY.some(rx => rx.test(text));
+    }
+
     function pickBestVoice(langCode, gender) {
       const langVoices = getMatchingVoices(langCode);
       if (langVoices.length === 0) return { voice: null, isNativeGenderMatch: false, poolCount: 0 };
 
-      // 1. Exact gender match in this language (prefer natural/online neural or clear named voices, then local)
+      // 1. Highest priority: crystal-clear Indian Male voices (Madhur, Prabhat, Niranjan, Hemant, Rishi, Ravi, Neel, Android Indian Male)
+      if (gender === 'male') {
+        const indianMales = langVoices.filter(isIndianPriorityMale);
+        if (indianMales.length > 0) {
+          // Prefer "Natural" / "Online" neural voices for clearest pronunciation
+          const neural = indianMales.find(v => /natural|online/i.test(v.name));
+          return { voice: neural || indianMales[0], isNativeGenderMatch: true, poolCount: langVoices.length };
+        }
+      }
+
+      // 2. Exact gender match in this language
       const genderMatches = langVoices.filter(v => detectVoiceGender(v) === gender);
       if (genderMatches.length > 0) {
         return { voice: genderMatches[0], isNativeGenderMatch: true, poolCount: langVoices.length };
       }
 
-      // 2. If requesting male and no labeled male voice exists in this language,
-      // prefer a localService voice because browser cloud voices often ignore pitch lowering!
+      // 3. If requesting male and voices are unlabeled (common on Android), try 2nd voice or localService voice
       if (gender === 'male') {
+        const unknownVoices = langVoices.filter(v => detectVoiceGender(v) === 'unknown');
+        if (unknownVoices.length > 1) {
+          return { voice: unknownVoices[1], isNativeGenderMatch: false, poolCount: langVoices.length };
+        }
         const localUnknown = langVoices.find(v => v.localService && detectVoiceGender(v) !== 'female');
         if (localUnknown) return { voice: localUnknown, isNativeGenderMatch: false, poolCount: langVoices.length };
         const anyLocal = langVoices.find(v => v.localService);
         if (anyLocal) return { voice: anyLocal, isNativeGenderMatch: false, poolCount: langVoices.length };
       }
 
-      // 3. Fallback to first matching voice in this language
+      // 4. Fallback to first matching voice in this language
       return { voice: langVoices[0], isNativeGenderMatch: false, poolCount: langVoices.length };
     }
 
@@ -1125,7 +1295,15 @@
       return chunks;
     }
 
+    function clearKeepAlive() {
+      if (chromeKeepAliveTimer) {
+        clearInterval(chromeKeepAliveTimer);
+        chromeKeepAliveTimer = null;
+      }
+    }
+
     function resetPlaybackUI() {
+      clearKeepAlive();
       isSpeaking = false;
       isPaused = false;
       speakBtn.innerHTML = '<span>🔊</span> सुनें';
@@ -1213,7 +1391,8 @@
       const mySession = playbackSessionId;
       synth.cancel();
 
-      speechQueue = splitTextIntoChunks(text, 190);
+      // Use large natural chunks (800 chars) for smooth uninterrupted long-text playback
+      speechQueue = splitTextIntoChunks(text, 800);
       currentChunkIndex = Math.min(startIndex, Math.max(0, speechQueue.length - 1));
       isSpeaking = true;
       isPaused = false;
@@ -1221,6 +1400,15 @@
       speakBtn.innerHTML = '<span>🔄</span> फिर सुनें';
       pauseBtn.disabled = false;
       pauseBtn.innerHTML = '<span>⏸️</span> रोकें';
+
+      // Keep Chrome speechSynthesis alive during long paragraphs
+      clearKeepAlive();
+      chromeKeepAliveTimer = setInterval(() => {
+        if (synth && synth.speaking && !isPaused) {
+          synth.pause();
+          synth.resume();
+        }
+      }, 10000);
 
       // Short delay after cancel() prevents Chrome/Android speech drop bug
       setTimeout(() => {
@@ -1248,6 +1436,7 @@
 
     rateRange.addEventListener('input', () => {
       rateValue.textContent = parseFloat(rateRange.value).toFixed(2);
+      updateCounts();
       savePrefs();
     });
 
@@ -1299,6 +1488,33 @@
       const base = languageSelect.value.split('-')[0];
       const phrase = TEST_PHRASES[base] || TEST_PHRASES.en;
       startSpeaking(phrase, 0);
+    });
+
+    nextVoiceBtn.addEventListener('click', () => {
+      if (voiceSelect.options.length <= 1) {
+        setMessage('ℹ️ इस भाषा में केवल 1 ही आवाज़ मिली है — दूसरी आवाज़ देखने के लिए "सभी आवाज़ें" टिक करें या नीचे दी गई गाइड देखें।', 'warn');
+        return;
+      }
+      const nextIdx = (voiceSelect.selectedIndex + 1) % voiceSelect.options.length;
+      voiceSelect.selectedIndex = nextIdx;
+      selectedVoiceURI = voiceSelect.value;
+      isManuallySelectedVoice = true;
+      updateVoiceNote();
+      const base = languageSelect.value.split('-')[0];
+      const phrase = TEST_PHRASES[base] || TEST_PHRASES.en;
+      startSpeaking(phrase, 0);
+    });
+
+    maleGuideBtn.addEventListener('click', () => {
+      maleGuideModal.classList.add('open');
+    });
+
+    closeGuideBtn.addEventListener('click', () => {
+      maleGuideModal.classList.remove('open');
+    });
+
+    maleGuideModal.addEventListener('click', (e) => {
+      if (e.target === maleGuideModal) maleGuideModal.classList.remove('open');
     });
 
     speakBtn.addEventListener('click', () => startSpeaking(null, 0));
@@ -1372,7 +1588,32 @@
       fileInput.value = '';
     });
 
-    // --- MP3 Download (Preserved with Devanagari/Gurmukhi/Gujarati chunking) ---
+    // --- Unlimited Single-File MP3 Download (Auto-Chunking + Retry + Single Merged File) ---
+    async function fetchChunkWithRetry(url, signal, maxRetries = 3) {
+      let lastErr = null;
+      for (let attempt = 1; attempt <= maxRetries; attempt++) {
+        if (signal.aborted) throw new DOMException('Aborted', 'AbortError');
+        try {
+          const response = await fetch(url, { signal });
+          if (!response.ok) throw new Error('HTTP ' + response.status);
+          return await response.arrayBuffer();
+        } catch (err) {
+          if (err.name === 'AbortError') throw err;
+          lastErr = err;
+          if (attempt < maxRetries) {
+            await new Promise(r => setTimeout(r, 450 * attempt));
+          }
+        }
+      }
+      throw lastErr;
+    }
+
+    cancelDownloadBtn.addEventListener('click', () => {
+      if (downloadAbortController) {
+        downloadAbortController.abort();
+      }
+    });
+
     downloadBtn.addEventListener('click', async () => {
       const fullText = textInput.value.trim();
       if (!fullText) {
@@ -1380,9 +1621,15 @@
         return;
       }
 
-      setMessage('⏳ ऑडियो तैयार हो रहा है... (लंबे टेक्स्ट में थोड़ा समय लग सकता है)');
+      downloadAbortController = new AbortController();
+      const { signal } = downloadAbortController;
+
+      setMessage('⏳ पूरा ऑडियो एक ही MP3 फ़ाइल में तैयार हो रहा है...');
       downloadBtn.disabled = true;
       downloadBtn.innerHTML = '<span>⏳</span> प्रोसेसिंग...';
+      cancelDownloadBtn.style.display = 'flex';
+      progressBarWrap.classList.add('visible');
+      progressBarFill.style.width = '0%';
 
       const lang = languageSelect.value.split('-')[0];
       let speed = parseFloat(rateRange.value);
@@ -1392,20 +1639,28 @@
       else if (styleSelect.value === 'sweet') speed *= 1.1;
       const ttsspeed = Math.max(0.24, Math.min(1.0, speed));
 
-      const chunks = splitTextIntoChunks(fullText, 185);
+      // Split internally into API-safe 190-char parts, then merge ALL parts into ONE MP3 file
+      const chunks = splitTextIntoChunks(fullText, 190);
 
       try {
         const audioBuffers = [];
         for (let i = 0; i < chunks.length; i++) {
-          setMessage(`⏳ हिस्सा ${i + 1} / ${chunks.length} डाउनलोड हो रहा है...`);
+          if (signal.aborted) throw new DOMException('Aborted', 'AbortError');
+          const pct = Math.round(((i + 1) / chunks.length) * 100);
+          progressBarFill.style.width = pct + '%';
+          chunkProgress.textContent = `डाउनलोड: ${i + 1} / ${chunks.length} (${pct}%)`;
+          setMessage(`⏳ भाग ${i + 1} / ${chunks.length} (${pct}%) तैयार हो रहा है — सभी भाग एक ही MP3 में जुड़ेंगे...`);
+
           const url = `https://translate.google.com/translate_tts?ie=UTF-8&q=${encodeURIComponent(chunks[i])}&tl=${lang}&client=tw-ob&ttsspeed=${ttsspeed}`;
-          const response = await fetch(url);
-          if (!response.ok) throw new Error('Network error');
-          audioBuffers.push(await response.arrayBuffer());
-          await new Promise(r => setTimeout(r, 280));
+          const buf = await fetchChunkWithRetry(url, signal, 3);
+          audioBuffers.push(buf);
+
+          if (i < chunks.length - 1) {
+            await new Promise(r => setTimeout(r, 250));
+          }
         }
 
-        setMessage('⏳ ऑडियो जोड़ा जा रहा है...');
+        setMessage('⏳ सभी भागों को एक ही MP3 फ़ाइल में जोड़ा जा रहा है...');
         const totalLength = audioBuffers.reduce((sum, b) => sum + b.byteLength, 0);
         const combinedBuffer = new Uint8Array(totalLength);
         let offset = 0;
@@ -1422,14 +1677,25 @@
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
-        setTimeout(() => URL.revokeObjectURL(audioUrl), 1000);
+        setTimeout(() => URL.revokeObjectURL(audioUrl), 1500);
 
-        setMessage('✅ पूरी आवाज़ सफलतापूर्वक डाउनलोड हो गई!', 'success');
-      } catch (_) {
-        setMessage('⚠️ इस ब्राउज़र में सीधा MP3 डाउनलोड ब्लॉक है (और ऑनलाइन TTS में केवल डिफ़ॉल्ट महिला आवाज़ होती है)। पुरुष/महिला आवाज़ सुनने के लिए "सुनें" बटन का उपयोग करें।', 'warn');
+        setMessage(`✅ पूरा ऑडियो (${chunks.length} भाग जोड़कर 1 MP3 फ़ाइल) सफलतापूर्वक डाउनलोड हो गया!`, 'success');
+      } catch (err) {
+        if (err && err.name === 'AbortError') {
+          setMessage('ℹ️ डाउनलोड रद्द कर दिया गया।', 'warn');
+        } else {
+          setMessage('⚠️ इस ब्राउज़र में सीधा MP3 डाउनलोड ब्लॉक है। अपने लोकल ब्राउज़र/ऐप में इसे चलाने पर असीमित टेक्स्ट एक ही MP3 फ़ाइल में डाउनलोड हो जाएगा।', 'warn');
+        }
       } finally {
+        downloadAbortController = null;
         downloadBtn.disabled = false;
-        downloadBtn.innerHTML = '<span>⬇️</span> MP3 डाउनलोड';
+        downloadBtn.innerHTML = '<span>⬇️</span> पूरा MP3 डाउनलोड (असीमित शब्द)';
+        cancelDownloadBtn.style.display = 'none';
+        if (!isSpeaking) {
+          progressBarWrap.classList.remove('visible');
+          progressBarFill.style.width = '0%';
+          chunkProgress.textContent = '';
+        }
       }
     });
 
