@@ -46,11 +46,11 @@
 <body>
   <div class="app-container">
     <h1><span>🗣️</span> वाक्‌स्पीच</h1>
-    <div class="subhead">हिंदी · English · ਪੰਜਾਬੀ · ગુજરાતી — लंबे टेक्स्ट को भी बिना रुकावट के डाउनलोड करें</div>
+    <div class="subhead">हिंदी · English · ਪੰਜਾਬੀ · ગુજરાતી — पुरुष/महिला आवाज़ और स्टाइल के साथ डाउनलोड करें</div>
 
     <div class="two-col">
       <div class="input-area">
-        <textarea id="textInput" placeholder="यहाँ टेक्स्ट लिखें या पेस्ट करें...&#10;(अब आप 200 अक्षरों से बड़ा टेक्स्ट भी डाउनलोड कर सकते हैं)"></textarea>
+        <textarea id="textInput" placeholder="यहाँ टेक्स्ट लिखें या पेस्ट करें..."></textarea>
         <div class="toolbar">
           <button class="btn" id="pasteBtn"><span>📋</span> पेस्ट करें</button>
           <button class="btn" id="clearBtn"><span>🗑️</span> साफ़ करें</button>
@@ -115,9 +115,6 @@
         <div class="action-buttons">
           <button class="download-btn" id="downloadBtn" style="flex: 1;"><span>⬇️</span> MP3 डाउनलोड</button>
         </div>
-        <div style="font-size: 0.75rem; color: #20c997; text-align: center; margin-top: -10px; font-weight: 600;">
-          ✨ अब लंबे टेक्स्ट का भी सिंगल MP3 बनेगा!
-        </div>
       </div>
     </div>
   </div>
@@ -147,44 +144,72 @@
     // UI Updates
     pitchRange.addEventListener('input', () => pitchValue.textContent = parseFloat(pitchRange.value).toFixed(2));
     rateRange.addEventListener('input', () => rateValue.textContent = parseFloat(rateRange.value).toFixed(2));
-    femaleChip.addEventListener('click', () => { currentGender = 'female'; femaleChip.classList.add('active'); maleChip.classList.remove('active'); });
-    maleChip.addEventListener('click', () => { currentGender = 'male'; maleChip.classList.add('active'); femaleChip.classList.remove('active'); });
+    
+    femaleChip.addEventListener('click', () => { 
+      currentGender = 'female'; 
+      femaleChip.classList.add('active'); 
+      maleChip.classList.remove('active'); 
+      // Default female pitch
+      pitchRange.value = 1.0; 
+      pitchValue.textContent = '1.00';
+    });
+    
+    maleChip.addEventListener('click', () => { 
+      currentGender = 'male'; 
+      maleChip.classList.add('active'); 
+      femaleChip.classList.remove('active'); 
+      // Default male pitch (lowered to sound like a man)
+      pitchRange.value = 0.7; 
+      pitchValue.textContent = '0.70';
+    });
 
     // Voice Loading
     function loadVoices() { voices = speechSynthesis.getVoices(); if (voices.length === 0) setTimeout(loadVoices, 200); }
     loadVoices();
     if (speechSynthesis.onvoiceschanged !== undefined) speechSynthesis.onvoiceschanged = loadVoices;
 
+    // Smart Voice Selection
     function getSelectedVoice(langCode) {
       if (!voices.length) return null;
       const baseLang = langCode.split('-')[0].toLowerCase();
+      
       let matchedVoices = voices.filter(v => v.lang.toLowerCase().includes(baseLang));
       if (matchedVoices.length === 0) matchedVoices = voices;
 
       const femaleHints = ['female', 'woman', 'zira', 'heera', 'swara', 'kalpana', 'priya'];
       const maleHints = ['male', 'man', 'ravi', 'hemant', 'david', 'mark'];
 
+      // Look for exact gender match first
       let bestVoice = matchedVoices.find(v => {
         const name = v.name.toLowerCase();
         const isFemale = femaleHints.some(h => name.includes(h)) || name.includes('female');
         const isMale = maleHints.some(h => name.includes(h)) || name.includes('male');
         return currentGender === 'female' ? isFemale : isMale;
       });
+
+      // Fallback: Return first matched voice (pitch will handle the gender adjustment)
       return bestVoice || matchedVoices[0];
     }
 
+    // Apply Style logic for Native Speech
     function applyStyle(utterance) {
       let pitch = parseFloat(pitchRange.value);
       let rate = parseFloat(rateRange.value);
       const style = styleSelect.value;
 
-      if (style === 'news') { pitch *= 0.9; rate *= 1.05; }
-      else if (style === 'bolchal') { pitch *= 1.1; rate *= 0.95; }
-      else if (style === 'kadak') { pitch *= 0.8; rate *= 0.9; }
-      else if (style === 'sweet') { pitch *= 1.15; rate *= 1.1; }
+      // Style adjustments
+      if (style === 'news') { pitch *= 0.9; rate *= 1.05; } // Deep and clear
+      else if (style === 'bolchal') { pitch *= 1.1; rate *= 0.95; } // High and casual
+      else if (style === 'kadak') { pitch *= 0.8; rate *= 0.9; } // Very deep and slow
+      else if (style === 'sweet') { pitch *= 1.2; rate *= 1.1; } // Very high and fast
 
-      if (currentGender === 'male') pitch *= 0.95;
-      else pitch *= 1.05;
+      // Gender force adjustment if no male voice is found (Hack for mobile)
+      const baseLang = languageSelect.value.split('-')[0].toLowerCase();
+      const hasMaleVoice = voices.some(v => v.lang.toLowerCase().includes(baseLang) && v.name.toLowerCase().includes('male'));
+      
+      if (currentGender === 'male' && !hasMaleVoice) {
+        pitch *= 0.5; // Force pitch down heavily to sound like a man
+      }
 
       utterance.pitch = Math.max(0.5, Math.min(2.0, pitch));
       utterance.rate = Math.max(0.5, Math.min(2.0, rate));
@@ -214,7 +239,7 @@
 
     stopBtn.addEventListener('click', () => { speechSynthesis.cancel(); speakBtn.disabled = false; });
 
-    // --- SMART DOWNLOAD FUNCTION (Chunking & Merging) ---
+    // --- SMART DOWNLOAD FUNCTION (Chunking & Merging with URL Pitch/Rate Hack) ---
     downloadBtn.addEventListener('click', async () => {
       const fullText = textInput.value.trim();
       if (!fullText) { errorMsg.textContent = '⚠️ कृपया टेक्स्ट लिखें।'; return; }
@@ -225,14 +250,22 @@
       downloadBtn.innerHTML = '<span>⏳</span> प्रोसेसिंग...';
 
       const lang = languageSelect.value.split('-')[0];
-      const MAX_CHUNK_SIZE = 190; // Keep it safe below 200
+      const MAX_CHUNK_SIZE = 190;
 
-      // Split text intelligently (by punctuation first, then by space)
+      // Calculate speed based on Rate slider
+      let speed = parseFloat(rateRange.value);
+      if (styleSelect.value === 'news') speed *= 1.05;
+      else if (styleSelect.value === 'bolchal') speed *= 0.95;
+      else if (styleSelect.value === 'kadak') speed *= 0.9;
+      else if (styleSelect.value === 'sweet') speed *= 1.1;
+      
+      // Google TTS supports speed from 0.24 to 1.0. We will use 'ttsspeed'
+      // Since >1.0 is not supported by the free URL, we cap it at 1.0
+      let ttsspeed = Math.min(1.0, speed);
+
       function splitText(text, maxLen) {
         let chunks = [];
         let currentChunk = '';
-        
-        // Split by sentences to keep natural pauses
         const sentences = text.match(/[^.!?]+[.!?]+|[^.!?]+/g) || [text];
 
         for (let sentence of sentences) {
@@ -240,7 +273,6 @@
             currentChunk += sentence;
           } else {
             if (currentChunk) { chunks.push(currentChunk.trim()); currentChunk = ''; }
-            // If a single sentence is too long, split by words
             if (sentence.length > maxLen) {
               const words = sentence.split(' ');
               let wordChunk = '';
@@ -265,29 +297,26 @@
       const chunks = splitText(fullText, MAX_CHUNK_SIZE);
 
       try {
-        // Fetch all audio chunks
         const audioBuffers = [];
         for (let i = 0; i < chunks.length; i++) {
           errorMsg.textContent = `⏳ हिस्सा ${i + 1} / ${chunks.length} डाउनलोड हो रहा है...`;
-          const url = `https://translate.google.com/translate_tts?ie=UTF-8&q=${encodeURIComponent(chunks[i])}&tl=${lang}&client=tw-ob`;
+          
+          // We use the 'ttsspeed' parameter in the Google API URL to control speed in download
+          const url = `https://translate.google.com/translate_tts?ie=UTF-8&q=${encodeURIComponent(chunks[i])}&tl=${lang}&client=tw-ob&ttsspeed=${ttsspeed}`;
           
           const response = await fetch(url);
           if (!response.ok) throw new Error('Network error');
           const arrayBuffer = await response.arrayBuffer();
           audioBuffers.push(arrayBuffer);
           
-          // Small delay to avoid Google API rate limit
           await new Promise(r => setTimeout(r, 300)); 
         }
 
-        // --- MERGE AUDIO BUFFERS ---
         errorMsg.textContent = '⏳ ऑडियो जोड़ा जा रहा है...';
         
-        // Calculate total length
         let totalLength = 0;
         audioBuffers.forEach(buffer => totalLength += buffer.byteLength);
 
-        // Create a new combined Uint8Array
         const combinedBuffer = new Uint8Array(totalLength);
         let offset = 0;
         
@@ -296,13 +325,13 @@
           offset += buffer.byteLength;
         });
 
-        // Create Blob and Download
         const finalBlob = new Blob([combinedBuffer], { type: 'audio/mp3' });
         const audioUrl = URL.createObjectURL(finalBlob);
 
         const a = document.createElement('a');
         a.href = audioUrl;
-        a.download = `VakSpeech_Long_${lang}_${Date.now()}.mp3`;
+        // Filename includes gender and style so you know what you downloaded
+        a.download = `VakSpeech_${currentGender}_${styleSelect.value}_${Date.now()}.mp3`;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
@@ -315,7 +344,7 @@
       } catch (error) {
         console.error(error);
         errorMsg.style.color = '#ff7b9c';
-        errorMsg.textContent = '❌ डाउनलोड विफल। इंटरनेट चेक करें या टेक्स्ट थोड़ा कम करें।';
+        errorMsg.textContent = '❌ डाउनलोड विफल। इंटरनेट चेक करें।';
       } finally {
         downloadBtn.disabled = false;
         downloadBtn.innerHTML = '<span>⬇️</span> MP3 डाउनलोड';
